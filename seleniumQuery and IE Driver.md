@@ -1,4 +1,9 @@
-IE Driver has some very frequent exceptions.
+This wiki page is about seleniumQuery and IE (Internet Explorer) as Driver/WebDriver/Browser.
+
+***
+
+
+IE Driver has some very frequent exceptions. You'll find some guidelines on how to solve them below.
 
 # Protected Mode exception while launching IE Driver
 
