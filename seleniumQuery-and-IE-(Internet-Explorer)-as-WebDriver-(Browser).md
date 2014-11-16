@@ -1,6 +1,18 @@
-From the exception:
+IE Driver has some very frequent exceptions.
+
+# Protected Mode exception while launching IE Driver
+
+The message could be like:
 
 > Unexpected error launching Internet Explorer. Protected Mode must be set to the same value (enabled or disabled) for all zones. 
+
+Or:
+
+> org.openqa.selenium.remote.SessionNotFoundException: Unexpected error launching Internet Explorer. Protected Mode settings are not the same for all zones. Enable Protected Mode must be set to the same value (enabled or disabled) for all zones. (WARNING: The server did not provide any stacktrace information)
+
+Some solutions are found below.
+
+## Change the Protected Mode in all zones
 
 And as stated in [https://code.google.com/p/selenium/issues/detail?id=1795](https://code.google.com/p/selenium/issues/detail?id=1795), in IE, go to `Tools` -> `Internet Options` -> `Security Tab` and set all zones to the same protected mode (can be enabled or disabled).
 
