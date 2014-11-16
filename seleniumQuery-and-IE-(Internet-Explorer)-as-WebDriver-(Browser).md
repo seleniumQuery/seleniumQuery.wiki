@@ -1,0 +1,18 @@
+From the exception:
+
+> Unexpected error launching Internet Explorer. Protected Mode must be set to the same value (enabled or disabled) for all zones. 
+
+And as stated in [https://code.google.com/p/selenium/issues/detail?id=1795](https://code.google.com/p/selenium/issues/detail?id=1795), in IE, go to `Tools` -> `Internet Options` -> `Security Tab` and set all zones to the same protected mode (can be enabled or disabled).
+
+![Security zones](https://selenium.googlecode.com/issues/attachment?aid=17950019000&name=1.png&token=ABZ6GAc4N3adJIP2LFFAl-8GOgsTsIMm-w%3A1416109996855&inline=1)
+
+This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14957443/1850609):
+
+> It needs to set same Security level in all zones. To do that follow the steps below:
+
+> 1. Open IE
+> 2. Go to Tools -> Internet Options -> Security
+> 3. Set all zones to the same protected mode, enabled or disabled should not matter.
+
+> Finally, set Zoom level to 100% by right clicking on the gear located at the top right corner and enabling the status-bar.
+> Default zoom level is now displayed at the lower right.
