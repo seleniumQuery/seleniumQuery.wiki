@@ -16,3 +16,16 @@ This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14
 
 > Finally, set Zoom level to 100% by right clicking on the gear located at the top right corner and enabling the status-bar.
 > Default zoom level is now displayed at the lower right.
+
+
+
+----
+## If you can't change the security level:
+
+```java
+DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();
+ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
+WebDriver ieDriver = new InternetExplorerDriver(ieCapabilities);
+$.browser.setDefaultBrowser(ieDriver);
+```
+But be warned this can make your driver close/break/fault for no apparent reason.
