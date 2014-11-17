@@ -22,12 +22,12 @@ into account every drivers' and every browsers' issues.
 | IEDriverServer.exe | win32_2.41.0   | IE 7    | Sizzle? | 1.0   | ?
 | IEDriverServer.exe | win32_2.41.0   | IE 8    | Sizzle? | 1.0   | ?
 | IEDriverServer.exe | win32_2.41.0   | IE 9    | Native? | 1.0   | 
-| IEDriverServer.exe | win32_2.41.0   | IE 10   | Native? | 1.0   | seleniumQuery default*   |
+| IEDriverServer.exe | win32_2.41.0   | IE 10   | Native? | 1.0 (Confirmed 2014-11-17)  | seleniumQuery default*   |
 | chromedriver.exe   | win32_2.10     | Chrome Latest  | Native  | 2.0   | seleniumQuery default*   |
 | -                  | -              | Firefox Latest | Native  | 2.0   | seleniumQuery default*   |
 | -                  | -              | Firefox 3.4    | ?  | ?   |
 | -                  | -              | Phantom JS v?  | ?  | ?   |
-| -                  | -              | HtmlUnit v? | Native | 1.0 | seleniumQuery default*
+| -                  | -              | HtmlUnit v? | Native | ? may be 2.0 | seleniumQuery default*
 
 ##* seleniumQuery default behavior
 
