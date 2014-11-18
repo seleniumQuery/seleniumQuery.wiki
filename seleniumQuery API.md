@@ -6,6 +6,40 @@ By following the principle above, supporting functions like `.val()` and `.find(
 
 Some functions, specially those that require JavaScript enabled in the browser/driver, take the best-case approach, so they may have some small differences in specific versions of some browsers. Adding cross-driver/cross-browser support is among our goals, though keep in mind that user-emulating functions (as stated before) are our priorities and problems with them are likely to be fixed first. Usually, still, we will keep on fixing cross-driver issues as they are reported/found.
 
+#API
+
+For the currently implemented jQuery functions check the [supported list](#supported-jquery-functions).
+
+In order to handle interactions with Ajax-enabled pages, you can use the `.waitUntil()` function:
+
+- The `.waitUntil()` functions will *requery* the DOM for the elements until the given condition is met, returning a **new** seleniumQuery object when that happens.
+
+```java
+// .waitUntil() will requery the DOM every time until the matched set fulfills the requirements
+
+// .is() functions
+$(".aDivDiv").waitUntil().is(":present");
+$(".myInput").waitUntil().is(":enabled");
+$(".aDivDiv").waitUntil().is(":visible");
+$(".myInput").waitUntil().is(":visible:enabled");
+// functions such as .val(), .text() and others are also available
+$(".myInput").waitUntil().val().isEqualTo("expectedValue");
+$(".aDivDiv").waitUntil().text().contains("expectedText");
+// and more...
+$(".myInput").waitUntil().val().matches(".*\d{10}\*");
+$(".myInput").waitUntil().size().isGreaterThan(7);
+$(".aDivDiv").waitUntil().html().contains("<div>expected</div>");
+```
+
+Global object (static) functions:
+
+- `$.browser.url("http://www.url.to.go.com");`: Opens a URL
+- `$.browser.url(new File("path/to/localFile.html"));`: Opens a local file as URL
+- `$.browser.globalDriver().use(webDriver);`: Sets the browser to be used by `$(".selector")`
+- `$.browser.sleep(10, TimeUnit.SECONDS);`: Instructs the browser (thread) to wait (sleep) for the given time.
+
+###jQuery functions
+
 Below you will find the list of currently supported jQuery functions, by category.
 
 Looking for a function not listed below? Check the [`ROADMAP.md`](ROADMAP.md) file. The functions we did not add in the list below were either considered not applicable (like `jQuery.noConflict()` or `.data()`) or of no use (as the [Ajax](http://api.jquery.com/category/ajax/) functions: why would anyone want to issue an Ajax function directly/explicitly through selenium? Usually, ajax in selenium is related to waiting for the browser to end Ajax calls. For that, check the `.waitUntil()`  function).
