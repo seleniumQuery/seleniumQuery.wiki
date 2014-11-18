@@ -7,6 +7,15 @@ seleniumQuery allows querying elements directly by:
 - **XPath** - `$("//div/*/label/preceding::*")`
 - and even some own **seleniumQuery selectors**: `$("#myOldDiv").is(":not(:present)")`.
 
+Our aim is to implement all CSS3 and jQuery (Sizzle) extension selectors.
+ 
+Currently, most selectors both from CSS3 and jQuery extensions are supported, but not all. E.g.:
+
+- [`:contains() Selector`](http://api.jquery.com/contains-selector/) - Select all elements that contain the specified text.
+
+It is worth noting that, in seleniumQuery, all CSS Selectors are translated to XPath before execution by the browser. This 
+way, most of extended selectors won't result in a performance hit, as happens with jQuery. On the other hand, some may.
+
 Below the jQuery selectors and, when applicable, comments about their support under seleniumQuery.
 
 ###Selectors
