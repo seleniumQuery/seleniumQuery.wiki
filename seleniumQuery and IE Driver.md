@@ -46,3 +46,21 @@ WebDriver ieDriver = new InternetExplorerDriver(ieCapabilities);
 $.browser.setDefaultBrowser(ieDriver);
 ```
 But be warned this can make your driver close/break/fault for no apparent reason.
+
+
+# Zoom level error while launching Internet Explorer
+
+The exception would be as follows:
+
+> org.openqa.selenium.remote.SessionNotFoundException: Unexpected error launching Internet Explorer. Browser zoom level was set to 75%. It should be set to 100% (WARNING: The server did not provide any stacktrace information)
+
+**Fix**: The easiest solution is to open IE manually, set the Zoom level to 100% (hit <kbd>CTRL</kbd>+<kbd>0</kbd> or go through the menu).
+
+Additionally, [you could attempt](https://groups.google.com/forum/#!msg/selenium-users/NXYlqQIAofo/K6ZNMjpLWLYJ) to create the `InternetExplorerDriver` manually ignoring the zoom setting:
+
+```java
+System.setProperty("webdriver.ie.driver", IEDriverLocation);
+DesiredCapabilities caps = DesiredCapabilities.internetExplorer();
+caps.setCapability("ignoreZoomSetting", true);
+WebDriver ieDriver = new InternetExplorerDriver(caps);
+```
