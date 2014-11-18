@@ -1,6 +1,13 @@
-#jQuery API and seleniumQuery Support
+#seleniumQuery supported selectors
 
-Below the current jQuery API and, when applicable, comments about their support (if any) under seleniumQuery.
+seleniumQuery allows querying elements directly by:
+
+- **CSS Selectors** - `$(".myClass")`,
+- **jQuery/Sizzle enhancements** - `$(".myClass:eq(3)")`, `$(".myClass:contains('My Text!')")`
+- **XPath** - `$("//div/*/label/preceding::*")`
+- and even some own **seleniumQuery selectors**: `$("#myOldDiv").is(":not(:present)")`.
+
+Below the jQuery selectors and, when applicable, comments about their support under seleniumQuery.
 
 ###Selectors
 
