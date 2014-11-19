@@ -10,7 +10,7 @@ JavaScript support
 | chromedriver.exe   | win32_2.10     | Chrome Latest  | No | |
 | -                  | -              | Firefox Latest | Yes  | |
 | -                  | -              | Firefox 3.4    | No?  | |
-| -                  | -              | Phantom JS v?  | Yes |   |
+| -                  | -              | Phantom JS v?  | [No](https://github.com/detro/ghostdriver/issues/253) |   |
 | -                  | -              | HtmlUnit v? | Yes | |
 
 seleniumQuery aims to have predictable and uniform behavior across drivers/browsers. To accomplish that, it must take
