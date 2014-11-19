@@ -8,7 +8,7 @@ Some functions, specially those that require JavaScript enabled in the browser/d
 
 #API
 
-For the currently implemented jQuery functions check the [supported list](#supported-jquery-functions).
+##Waiting/Ajax functions
 
 In order to handle interactions with Ajax-enabled pages, you can use the `.waitUntil()` function:
 
@@ -31,16 +31,23 @@ $(".myInput").waitUntil().size().isGreaterThan(7);
 $(".aDivDiv").waitUntil().html().contains("<div>expected</div>");
 ```
 
-Global object (static) functions:
+##Global Driver and global (static) functions:
 
-- `$.browser.url("http://www.url.to.go.com");`: Opens a URL
-- `$.browser.url(new File("path/to/localFile.html"));`: Opens a local file as URL
-- `$.browser.globalDriver().use(webDriver);`: Sets the browser to be used by `$(".selector")`
+- `$.browser.globalDriver()`
+ - `$.browser.globalDriver().use(webDriver);`: Sets the browser to be used by `$(".selector")`
+ - `$.browser.globalDriver().useFirefox();`
+ - `$.browser.globalDriver().useChrome();`
+ - `$.browser.globalDriver().useInternetExplorer();`
+ - `$.browser.globalDriver().usePhantomJS();`
+ - `$.browser.globalDriver().useHtmlUnit();`
+- `$.browser.url();`
+ - `$.browser.url("http://www.url.to.go.com");`: Opens a URL
+ - `$.browser.url(new File("path/to/localFile.html"));`: Opens a local file as URL
 - `$.browser.sleep(10, TimeUnit.SECONDS);`: Instructs the browser (thread) to wait (sleep) for the given time.
 
-###jQuery functions
+#jQuery API and seleniumQuery Support
 
-Below you will find the list of currently supported jQuery functions.
+Below the current jQuery API and, when applicable, comments about their support (if any) under seleniumQuery.
 
 ##[Properties](http://api.jquery.com/category/properties/)
 
@@ -48,12 +55,6 @@ Below you will find the list of currently supported jQuery functions.
     - This functionality is available through the `.size()` function.
 - [`.selector`](http://api.jquery.com/selector/) - A selector representing selector passed to jQuery(), if any, when creating the original set.
     - This functionality is available through the `.getBy()` function and, as `.selector` was, depending on the context, is not always available.
-
-
-
-#jQuery API and seleniumQuery Support
-
-Below the current jQuery API and, when applicable, comments about their support (if any) under seleniumQuery.
  
 ###Supported Functions
 
@@ -78,9 +79,9 @@ This is the list of functions currently supported by the seleniumQuery object.
  - [`.parent()`](http://api.jquery.com/parent/) - Get the parent of each element in the current set of matched elements, optionally filtered by a selector.
  - [`.prop()`](http://api.jquery.com/prop/) - Get the value of a property for the first element in the set of matched elements or set one or more properties for every matched element.
  - [`.removeAttr()`](http://api.jquery.com/removeAttr/) - Remove an attribute from each element in the set of matched elements.
+ - [`.size()`](http://api.jquery.com/size/) - Return the number of elements in the jQuery object.
  - [`.text()`](http://api.jquery.com/text/) - Get the combined text contents of each element in the set of matched elements, including their descendants, or set the text contents of the matched elements.
  - [`.toArray()`](http://api.jquery.com/toArray/) - Retrieve all the elements contained in the jQuery set, as an array.
- - [`.trigger()`](http://api.jquery.com/trigger/) - Execute all handlers and behaviors attached to the matched elements for the given event type.
  - [`.val()`](http://api.jquery.com/val/) - Get the current value of the first element in the set of matched elements or set the value of every matched element.
  
 ###Usupported Functions
@@ -242,8 +243,16 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.serializeArray()`](http://api.jquery.com/serializeArray/) - Encode a set of form elements as an array of names and values.
  - [`.show()`](http://api.jquery.com/show/) - Display the matched elements.
  - [`.siblings()`](http://api.jquery.com/siblings/) - Get the siblings of each element in the set of matched elements, optionally filtered by a selector.
- - [`.size()`](http://api.jquery.com/size/) - Return the number of elements in the jQuery object.
  - [`.slice()`](http://api.jquery.com/slice/) - Reduce the set of matched elements to a subset specified by a range of indices.
+ - [`.trigger()`](http://api.jquery.com/trigger/) - Execute all handlers and behaviors attached to the matched elements for the given event type.
+ - [`.toggleClass()`](http://api.jquery.com/toggleClass/) - Add or remove one or more classes from each element in the set of matched elements, depending on either the class’s presence or the value of the switch argument.
+ - [`.width()`](http://api.jquery.com/width/) - Get the current computed width for the first element in the set of matched elements or set the width of every matched element.
+
+
+##Unlikely
+
+These functions provide some very specific JavaScript programming tasks and do not represent typical user interactions with the page.
+
  - [`.slideDown()`](http://api.jquery.com/slideDown/) - Display the matched elements with a sliding motion.
  - [`.slideToggle()`](http://api.jquery.com/slideToggle/) - Display or hide the matched elements with a sliding motion.
  - [`.slideUp()`](http://api.jquery.com/slideUp/) - Hide the matched elements with a sliding motion.
@@ -251,18 +260,16 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.submit()`](http://api.jquery.com/submit/) - Bind an event handler to the “submit” JavaScript event, or trigger that event on an element.
  - [`.toggle()`](http://api.jquery.com/toggle/) - Display or hide the matched elements.
  - [`.toggle()`](http://api.jquery.com/toggle-event/) - Bind two or more handlers to the matched elements, to be executed on alternate clicks.
- - [`.toggleClass()`](http://api.jquery.com/toggleClass/) - Add or remove one or more classes from each element in the set of matched elements, depending on either the class’s presence or the value of the switch argument.
  - [`.triggerHandler()`](http://api.jquery.com/triggerHandler/) - Execute all handlers attached to an element for an event.
  - [`.unbind()`](http://api.jquery.com/unbind/) - Remove a previously-attached event handler from the elements.
  - [`.undelegate()`](http://api.jquery.com/undelegate/) - Remove a handler from the event for all elements which match the current selector, based upon a specific set of root elements.
  - [`.unload()`](http://api.jquery.com/unload/) - Bind an event handler to the “unload” JavaScript event.
  - [`.unwrap()`](http://api.jquery.com/unwrap/) - Remove the parents of the set of matched elements from the DOM, leaving the matched elements in their place.
- - [`.width()`](http://api.jquery.com/width/) - Get the current computed width for the first element in the set of matched elements or set the width of every matched element.
  - [`.wrap()`](http://api.jquery.com/wrap/) - Wrap an HTML structure around each element in the set of matched elements.
  - [`.wrapAll()`](http://api.jquery.com/wrapAll/) - Wrap an HTML structure around all elements in the set of matched elements.
  - [`.wrapInner()`](http://api.jquery.com/wrapInner/) - Wrap an HTML structure around the content of each element in the set of matched elements.
- 
-#Not applicable
+
+##Not applicable
 
 The functions here will not be supported in seleniumQuery. You can find the reason for each one below.
 
