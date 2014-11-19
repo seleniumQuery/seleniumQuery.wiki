@@ -4,7 +4,9 @@ Our main goals is emulating user actions and "sensing" the pages, currently our 
 
 By following the principle above, supporting functions like `.val()` and `.find()` are among our priorities, whereas `.addClass()` and `.attr('attributeName', 'attributeValue')` are not.
 
-Some functions, specially those that require JavaScript enabled in the browser/driver, take the best-case approach, so they may have some small differences in specific versions of some browsers. Adding cross-driver/cross-browser support is among our goals, though keep in mind that user-emulating functions (as stated before) are our priorities and problems with them are likely to be fixed first. Usually, still, we will keep on fixing cross-driver issues as they are reported/found.
+Adding cross-driver/cross-browser support is among our highest priority goals and problems or differences found in between drivers are likely to be fixed first.
+
+**Every function in seleniumQuery is expected to produce the same outcome in any driver.** If differences exist, the documentation will state them.
 
 #API
 
