@@ -40,59 +40,7 @@ Global object (static) functions:
 
 ###jQuery functions
 
-Below you will find the list of currently supported jQuery functions, by category.
-
-Looking for a function not listed below? Check the [`ROADMAP.md`](ROADMAP.md) file. The functions we did not add in the list below were either considered not applicable (like `jQuery.noConflict()` or `.data()`) or of no use (as the [Ajax](http://api.jquery.com/category/ajax/) functions: why would anyone want to issue an Ajax function directly/explicitly through selenium? Usually, ajax in selenium is related to waiting for the browser to end Ajax calls. For that, check the `.waitUntil()`  function).
-
-##[Attributes](http://api.jquery.com/category/attributes/)
-
-- [`.attr()`](http://api.jquery.com/attr/) - Get the value of an attribute for the first element in the set of matched elements or set one or more attributes for every matched element.
-- [`.hasClass()`](http://api.jquery.com/hasClass/) - Determine whether any of the matched elements are assigned the given class.
-- [`.html()`](http://api.jquery.com/html/) - Get the HTML contents of the first element in the set of matched elements or set the HTML contents of every matched element.
-- [`.prop()`](http://api.jquery.com/prop/) - Get the value of a property for the first element in the set of matched elements or set one or more properties for every matched element.
-- [`.removeAttr()`](http://api.jquery.com/removeAttr/) - Remove an attribute from each element in the set of matched elements.
-- [`.val()`](http://api.jquery.com/val/) - Get the current value of the first element in the set of matched elements or set the value of every matched element.
-
-##[CSS](http://api.jquery.com/category/css/)
-
-- [`.hasClass()`](http://api.jquery.com/hasClass/) - Determine whether any of the matched elements are assigned the given class.
-
-##[Events](http://api.jquery.com/category/events/)
-
-- [`.trigger()`](http://api.jquery.com/trigger/) - Execute all handlers and behaviors attached to the matched elements for the given event type.
-- [`.click()`](http://api.jquery.com/click/) - Trigger the "click" JavaScript event on the matched elements.
-- [`.focus()`](http://api.jquery.com/focus/) - Trigger the "focus" JavaScript event on the matched elements.
-
-###Soon
-
-- [`.keyup()`](http://api.jquery.com/keyup/) - Trigger the "keyup" JavaScript event on the matched elements.
-- [`.blur()`](http://api.jquery.com/blur/) - Trigger the "blur" JavaScript event on the matched elements.
-
-##[Forms](http://api.jquery.com/category/forms/)
-
-- [`.val()`](http://api.jquery.com/val/) - Get the current value of the first element in the set of matched elements or set the value of every matched element.
-
-##[Miscellaneous](http://api.jquery.com/category/miscellaneous/)
-
-- [`.get()`](http://api.jquery.com/get/) - Retrieve the DOM elements matched by the jQuery object.
-- [`.size()`](http://api.jquery.com/size/) - Return the number of elements in the jQuery object.
-- [`.toArray()`](http://api.jquery.com/toArray/) - Retrieve all the elements contained in the jQuery set, as an array.
-
-- [`.each()`](http://api.jquery.com/each/) - Iterate over a jQuery object, executing a function for each matched element.
-    - The `.each()` function does not really exist: `$()` object is an `Iterable`, so you can use a Java **foreach** loop.
-        - Example: `for (WebElement divElement : $("div")) { ... }`
-
-##[Traversing functions](http://api.jquery.com/category/traversing/)
-
-- [`.children()`](http://api.jquery.com/children/) - Get the children of each element in the set of matched elements, optionally filtered by a selector.
-- [`.closest()`](http://api.jquery.com/closest/) - For each element in the set, get the first element that matches the selector by testing the element itself and traversing up through its ancestors in the DOM tree.
-- [`.end()`](http://api.jquery.com/end/) - End the most recent filtering operation in the current chain and return the set of matched elements to its previous state.
-- [`.eq()`](http://api.jquery.com/eq/) - Reduce the set of matched elements to the one at the specified index.
-- [`.find()`](http://api.jquery.com/find/) - Get the descendants of each element in the current set of matched elements, filtered by a selector, jQuery object, or element.
-- [`.first()`](http://api.jquery.com/first/) - Reduce the set of matched elements to the first in the set.
-- [`.is()`](http://api.jquery.com/is/) - Check the current matched set of elements against a selector, element, or jQuery object and return true if at least one of these elements matches the given arguments.
-- [`.not()`](http://api.jquery.com/not/) - Remove elements from the set of matched elements.
-- [`.parent()`](http://api.jquery.com/parent/) - Get the parent of each element in the current set of matched elements, optionally filtered by a selector.
+Below you will find the list of currently supported jQuery functions.
 
 ##[Properties](http://api.jquery.com/category/properties/)
 
@@ -321,42 +269,13 @@ The functions here will not be supported in seleniumQuery. You can find the reas
 ###Callbacks Object
 The [`Callbacks`](http://api.jquery.com/category/callbacks-object/) object consists in a utility object to manage callback lists. It is aimed to support JavaScript development, thus not relevant to seleniumQuery.
  
- - [`jQuery.Callbacks()`](http://api.jquery.com/jQuery.Callbacks/) - A multi-purpose callbacks list object that provides a powerful way to manage callback lists.
- - [`callbacks.add()`](http://api.jquery.com/callbacks.add/) - Add a callback or a collection of callbacks to a callback list.
- - [`callbacks.disable()`](http://api.jquery.com/callbacks.disable/) - Disable a callback list from doing anything more.
- - [`callbacks.disabled()`](http://api.jquery.com/callbacks.disabled/) - Determine if the callbacks list has been disabled.
- - [`callbacks.empty()`](http://api.jquery.com/callbacks.empty/) - Remove all of the callbacks from a list.
- - [`callbacks.fire()`](http://api.jquery.com/callbacks.fire/) - Call all of the callbacks with the given arguments
- - [`callbacks.fired()`](http://api.jquery.com/callbacks.fired/) - Determine if the callbacks have already been called at least once.
- - [`callbacks.fireWith()`](http://api.jquery.com/callbacks.fireWith/) - Call all callbacks in a list with the given context and arguments.
- - [`callbacks.has()`](http://api.jquery.com/callbacks.has/) - Determine whether a supplied callback is in a list
- - [`callbacks.lock()`](http://api.jquery.com/callbacks.lock/) - Lock a callback list in its current state.
- - [`callbacks.locked()`](http://api.jquery.com/callbacks.locked/) - Determine if the callbacks list has been locked.
- - [`callbacks.remove()`](http://api.jquery.com/callbacks.remove/) - Remove a callback or a collection of callbacks from a callback list.
+- [`jQuery.Callbacks()`](http://api.jquery.com/jQuery.Callbacks/), [`callbacks.add()`](http://api.jquery.com/callbacks.add/), [`callbacks.disable()`](http://api.jquery.com/callbacks.disable/), [`callbacks.disabled()`](http://api.jquery.com/callbacks.disabled/), [`callbacks.empty()`](http://api.jquery.com/callbacks.empty/), [`callbacks.fire()`](http://api.jquery.com/callbacks.fire/), [`callbacks.fired()`](http://api.jquery.com/callbacks.fired/), [`callbacks.fireWith()`](http://api.jquery.com/callbacks.fireWith/), [`callbacks.has()`](http://api.jquery.com/callbacks.has/), [`callbacks.lock()`](http://api.jquery.com/callbacks.lock/), [`callbacks.locked()`](http://api.jquery.com/callbacks.locked/), [`callbacks.remove()`](http://api.jquery.com/callbacks.remove/).
  
 ###Event Object
 
 In seleniumQuery we inspect events effects from the user perspective i.e. from their visible effects on the page. We do not handle events directly, thus making the `event` object not relevant.
 
- - [`event.currentTarget`](http://api.jquery.com/event.currentTarget/) - The current DOM element within the event bubbling phase.
- - [`event.data`](http://api.jquery.com/event.data/) - An optional object of data passed to an event method when the current executing handler is bound.
- - [`event.delegateTarget`](http://api.jquery.com/event.delegateTarget/) - The element where the currently-called jQuery event handler was attached.
- - [`event.isDefaultPrevented()`](http://api.jquery.com/event.isDefaultPrevented/) - Returns whether event.preventDefault() was ever called on this event object.
- - [`event.isImmediatePropagationStopped()`](http://api.jquery.com/event.isImmediatePropagationStopped/) - Returns whether event.stopImmediatePropagation() was ever called on this event object.
- - [`event.isPropagationStopped()`](http://api.jquery.com/event.isPropagationStopped/) - Returns whether event.stopPropagation() was ever called on this event object.
- - [`event.metaKey`](http://api.jquery.com/event.metaKey/) - Indicates whether the META key was pressed when the event fired.
- - [`event.namespace`](http://api.jquery.com/event.namespace/) - The namespace specified when the event was triggered.
- - [`event.pageX`](http://api.jquery.com/event.pageX/) - The mouse position relative to the left edge of the document.
- - [`event.pageY`](http://api.jquery.com/event.pageY/) - The mouse position relative to the top edge of the document.
- - [`event.preventDefault()`](http://api.jquery.com/event.preventDefault/) - If this method is called, the default action of the event will not be triggered.
- - [`event.relatedTarget`](http://api.jquery.com/event.relatedTarget/) - The other DOM element involved in the event, if any.
- - [`event.result`](http://api.jquery.com/event.result/) - The last value returned by an event handler that was triggered by this event, unless the value was undefined.
- - [`event.stopImmediatePropagation()`](http://api.jquery.com/event.stopImmediatePropagation/) - Keeps the rest of the handlers from being executed and prevents the event from bubbling up the DOM tree.
- - [`event.stopPropagation()`](http://api.jquery.com/event.stopPropagation/) - Prevents the event from bubbling up the DOM tree, preventing any parent handlers from being notified of the event.
- - [`event.target`](http://api.jquery.com/event.target/) - The DOM element that initiated the event.
- - [`event.timeStamp`](http://api.jquery.com/event.timeStamp/) - The difference in milliseconds between the time the browser created the event and January 1, 1970.
- - [`event.type`](http://api.jquery.com/event.type/) - Describes the nature of the event.
- - [`event.which`](http://api.jquery.com/event.which/) - For key or mouse events, this property indicates the specific key or button that was pressed.
+- [`event.currentTarget`](http://api.jquery.com/event.currentTarget/), [`event.data`](http://api.jquery.com/event.data/), [`event.delegateTarget`](http://api.jquery.com/event.delegateTarget/), [`event.isDefaultPrevented()`](http://api.jquery.com/event.isDefaultPrevented/), [`event.isImmediatePropagationStopped()`](http://api.jquery.com/event.isImmediatePropagationStopped/), [`event.isPropagationStopped()`](http://api.jquery.com/event.isPropagationStopped/), [`event.metaKey`](http://api.jquery.com/event.metaKey/), [`event.namespace`](http://api.jquery.com/event.namespace/), [`event.pageX`](http://api.jquery.com/event.pageX/), [`event.pageY`](http://api.jquery.com/event.pageY/), [`event.preventDefault()`](http://api.jquery.com/event.preventDefault/), [`event.relatedTarget`](http://api.jquery.com/event.relatedTarget/), [`event.result`](http://api.jquery.com/event.result/), [`event.stopImmediatePropagation()`](http://api.jquery.com/event.stopImmediatePropagation/), [`event.stopPropagation()`](http://api.jquery.com/event.stopPropagation/), [`event.target`](http://api.jquery.com/event.target/), [`event.timeStamp`](http://api.jquery.com/event.timeStamp/), [`event.type`](http://api.jquery.com/event.type/), [`event.which`](http://api.jquery.com/event.which/).
 
 ###Deferred Object
 
