@@ -362,20 +362,4 @@ In seleniumQuery we inspect events effects from the user perspective i.e. from t
 
 The [`Deferred` object](http://api.jquery.com/category/deferred-object/), is a utility object intended to support JavaScript development, not applicable to seleniumQuery.
 
- - [`jQuery.Deferred()`](http://api.jquery.com/jQuery.Deferred/) - A constructor function that returns a chainable utility object with methods to register multiple callbacks into callback queues, invoke callback queues, and relay the success or failure state of any synchronous or asynchronous function.
- - [`deferred.always()`](http://api.jquery.com/deferred.always/) - Add handlers to be called when the Deferred object is either resolved or rejected.
- - [`deferred.done()`](http://api.jquery.com/deferred.done/) - Add handlers to be called when the Deferred object is resolved.
- - [`deferred.fail()`](http://api.jquery.com/deferred.fail/) - Add handlers to be called when the Deferred object is rejected.
- - [`deferred.isRejected()`](http://api.jquery.com/deferred.isRejected/) - Determine whether a Deferred object has been rejected.
- - [`deferred.isResolved()`](http://api.jquery.com/deferred.isResolved/) - Determine whether a Deferred object has been resolved.
- - [`deferred.notify()`](http://api.jquery.com/deferred.notify/) - Call the progressCallbacks on a Deferred object with the given args.
- - [`deferred.notifyWith()`](http://api.jquery.com/deferred.notifyWith/) - Call the progressCallbacks on a Deferred object with the given context and args.
- - [`deferred.pipe()`](http://api.jquery.com/deferred.pipe/) - Utility method to filter and/or chain Deferreds.
- - [`deferred.progress()`](http://api.jquery.com/deferred.progress/) - Add handlers to be called when the Deferred object generates progress notifications.
- - [`deferred.promise()`](http://api.jquery.com/deferred.promise/) - Return a Deferred’s Promise object.
- - [`deferred.reject()`](http://api.jquery.com/deferred.reject/) - Reject a Deferred object and call any failCallbacks with the given args.
- - [`deferred.rejectWith()`](http://api.jquery.com/deferred.rejectWith/) - Reject a Deferred object and call any failCallbacks with the given context and args.
- - [`deferred.resolve()`](http://api.jquery.com/deferred.resolve/) - Resolve a Deferred object and call any doneCallbacks with the given args.
- - [`deferred.resolveWith()`](http://api.jquery.com/deferred.resolveWith/) - Resolve a Deferred object and call any doneCallbacks with the given context and args.
- - [`deferred.state()`](http://api.jquery.com/deferred.state/) - Determine the current state of a Deferred object.
- - [`deferred.then()`](http://api.jquery.com/deferred.then/) - Add handlers to be called when the Deferred object is resolved, rejected, or still in progress.
+- [`jQuery.Deferred()`](http://api.jquery.com/jQuery.Deferred/), [`deferred.always()`](http://api.jquery.com/deferred.always/), [`deferred.done()`](http://api.jquery.com/deferred.done/), [`deferred.fail()`](http://api.jquery.com/deferred.fail/), [`deferred.isRejected()`](http://api.jquery.com/deferred.isRejected/), [`deferred.isResolved()`](http://api.jquery.com/deferred.isResolved/), [`deferred.notify()`](http://api.jquery.com/deferred.notify/), [`deferred.notifyWith()`](http://api.jquery.com/deferred.notifyWith/), [`deferred.pipe()`](http://api.jquery.com/deferred.pipe/), [`deferred.progress()`](http://api.jquery.com/deferred.progress/), [`deferred.promise()`](http://api.jquery.com/deferred.promise/), [`deferred.reject()`](http://api.jquery.com/deferred.reject/), [`deferred.rejectWith()`](http://api.jquery.com/deferred.rejectWith/), [`deferred.resolve()`](http://api.jquery.com/deferred.resolve/), [`deferred.resolveWith()`](http://api.jquery.com/deferred.resolveWith/), [`deferred.state()`](http://api.jquery.com/deferred.state/), [`deferred.then()`](http://api.jquery.com/deferred.then/).
