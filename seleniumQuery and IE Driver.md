@@ -65,7 +65,17 @@ caps.setCapability("ignoreZoomSetting", true);
 WebDriver ieDriver = new InternetExplorerDriver(caps);
 ```
 
+##Unable to get browser
 
+This is one of the worst errors, as it gives no clue about what is happening.
+
+If you get a:
+> org.openqa.selenium.NoSuchWindowException: Unable to get browser (WARNING: The server did not provide any stacktrace information)
+Right off the start of the driver,
+
+**Fix:** Have you set all your protected mode to the same value? If the answer is yes, then try setting them all to DISABLED.
+
+If that didn't solve the problem, make sure you go follow all the steps in the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part of the selenium IE Driver wiki.
 
 #More info
 
