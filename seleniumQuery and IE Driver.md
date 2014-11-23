@@ -21,7 +21,7 @@ Some solutions are found below.
 
 And as stated in [https://code.google.com/p/selenium/issues/detail?id=1795](https://code.google.com/p/selenium/issues/detail?id=1795), in IE, go to `Tools` -> `Internet Options` -> `Security Tab` and set all zones to the same protected mode (can be enabled or disabled).
 
-![Security zones](https://selenium.googlecode.com/issues/attachment?aid=17950019000&name=1.png&token=ABZ6GAc4N3adJIP2LFFAl-8GOgsTsIMm-w%3A1416109996855&inline=1)
+![Security zones](http://seleniumquery.github.io/images/ie-driver-protected-mode-disable.png)
 
 This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14957443/1850609):
 
