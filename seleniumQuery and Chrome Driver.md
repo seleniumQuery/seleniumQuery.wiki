@@ -12,4 +12,4 @@ $.browser.setDefaultDriverAsChrome("C:\\myFiles\\chromedriver_evenRenamed.exe");
 
 `chromedriver.exe`'s latest version can be downloaded from [ChromeDriver download page](http://chromedriver.storage.googleapis.com/index.html).
 
-For more info on ChromeDriver, see [ChromeDriver's official wiki](https://code.google.com/p/selenium/wiki/ChromeDriver).
+If you are having problems, make sure you check [ChromeDriver's official Selenium wiki](https://code.google.com/p/selenium/wiki/ChromeDriver).
