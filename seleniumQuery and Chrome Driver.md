@@ -7,7 +7,9 @@ $.driver().useChrome();
 or
 ```java
 // will look for the executable server in the given path. Path can be relative.
-$.driver().useChrome().withPathToChromeDriverExe("C:\\myFiles\\chromedriver_evenRenamed.exe");
+$.driver()
+    .useChrome()
+        .withPathToChromeDriverExe("C:\\myFiles\\chromedriver_evenRenamed.exe");
 ```
 
 `chromedriver.exe`'s latest version can be downloaded from [ChromeDriver download page](http://chromedriver.storage.googleapis.com/index.html).
