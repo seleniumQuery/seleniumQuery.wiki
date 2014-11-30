@@ -1,7 +1,10 @@
 This wiki page is about seleniumQuery and IE (Internet Explorer) as Driver/WebDriver/Browser.
-
 ***
 
+Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](https://code.google.com/p/selenium/wiki/InternetExplorerDriver), specially the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part - if you go through it, you most likely won't run into trouble!
+
+
+***
 
 IE Driver has some very frequent exceptions. You'll find some guidelines on how to solve them below.
 
@@ -84,5 +87,3 @@ If that didn't solve the problem, make sure you go follow all the steps in the [
 As you may find out, IE Driver occasionally may show some erros. You can find more info on:
 
 [Run Protractor Against Internet Explorer VM](http://elgalu.github.io/2014/run-protractor-against-internet-explorer-vm/), a blog post about the IE Driver, with some good and useful screenshots.
-
-Also, make sure you check the [InternetExplorerDriver page on selenium wiki](https://code.google.com/p/selenium/wiki/InternetExplorerDriver), specially the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part - if you go through it, you most likely won't run into trouble!
