@@ -1,4 +1,6 @@
-To use Chrome as driver:
+If you are having problems setting up ChromeDriver, make sure you check [ChromeDriver's official Selenium wiki](https://code.google.com/p/selenium/wiki/ChromeDriver).
+
+To use Chrome as driver in seleniumQuery:
 
 ```java
 // will look for chromedriver.exe at the classpath
@@ -13,4 +15,3 @@ $.driver().useChrome().withPathToChromeDriverExe(chromeDriverPath);
 
 `chromedriver.exe`'s latest version can be downloaded from [ChromeDriver download page](http://chromedriver.storage.googleapis.com/index.html).
 
-If you are having problems, make sure you check [ChromeDriver's official Selenium wiki](https://code.google.com/p/selenium/wiki/ChromeDriver).
