@@ -3,7 +3,8 @@ If you are having problems setting up ChromeDriver, make sure you check [ChromeD
 To use Chrome as driver in seleniumQuery:
 
 ```java
-// will look for chromedriver.exe at the classpath
+// will look for chromedriver.exe at the classpath; at 
+// the "webdriver.chrome.driver" system property or at the system PATH
 $.driver().useChrome();
 ```
 or
