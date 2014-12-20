@@ -42,7 +42,7 @@ Remember, you can download the latest `IEDriverServer.exe` release at http://sel
   - (3) on a folder in the system's PATH variable; or
   - (4) wherever and set the path via
 
-    ```
+    ```java
     $.driver().useInternetExplorer().withPathToIEDriverServerExe("other/path/to/IEDriverServer.exe");
     ```
 
