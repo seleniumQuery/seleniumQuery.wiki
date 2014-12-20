@@ -37,10 +37,10 @@ public class SeleniumQueryExample {
 
 Remember, you can download the latest `IEDriverServer.exe` release at http://selenium-release.storage.googleapis.com/index.html and place it:
 
- - (1) on the classpath of this project; or
- - (2) on the path specified by the `"webdriver.ie.driver"` system property; or
+ - (1) on the classpath of your project; or
+ - (2) on the path specified by the `webdriver.ie.driver` system property; or
  - (3) on a folder in the system's PATH variable; or
- - (4) wherever and set the path via `$.driver().useInternetExplorer().withPathToIEDriverServerExe(\"other/path/to/IEDriverServer.exe\");`
+ - (4) wherever and set the path via `$.driver().useInternetExplorer().withPathToIEDriverServerExe("other/path/to/IEDriverServer.exe");`
 
 And you're good to go.
 
