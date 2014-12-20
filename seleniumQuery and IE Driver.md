@@ -35,6 +35,15 @@ public class SeleniumQueryExample {
 }
 ```
 
+Remember, you can download the latest `IEDriverServer.exe` release at http://selenium-release.storage.googleapis.com/index.html and place it:
+
+ - (1) on the classpath of this project; or
+ - (2) on the path specified by the `"webdriver.ie.driver"` system property; or
+ - (3) on a folder in the system's PATH variable; or
+ - (4) wherever and set the path via `$.driver().useInternetExplorer().withPathToIEDriverServerExe(\"other/path/to/IEDriverServer.exe\");`
+
+And you're good to go.
+
 # Throubleshooting `InternetExplorerDriver`
 
 IE Driver has some very frequent exceptions; those are not related to seleniumQuery, but from the driver itself. You'll find some guidelines on how to solve them below.
