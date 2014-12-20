@@ -6,7 +6,38 @@ Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](
 
 ***
 
-IE Driver has some very frequent exceptions. You'll find some guidelines on how to solve them below.
+# Using Internet Explorer as WebDriver in seleniumQuery
+
+After downloading the `IEDriverServer.exe`, you can place it on the classpath ([as the demo project does](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources)), and then all you need to do is call `.useInternetExplorer()`:
+
+```java
+import static io.github.seleniumquery.SeleniumQuery.$; // this will allow the short syntax
+
+public class SeleniumQueryExample {
+  public static void main(String[] args) {
+    // sets InternetExplorer as the driver (this is optional, if omitted, will default to HtmlUnit)
+    $.driver().useInternetExplorer(); // will search for IEDriverServer.exe in PATH and classpath
+
+    $.url("http://www.google.com/?hl=en");
+
+    $(":text[name='q']").val("selenium"); // the keys are actually typed!
+    $(":button:contains('Google Search')").click();
+    // Another way: $(":text[name='q']").val("selenium").submit();
+
+    // Besides the short syntax and the jQuery behavior you already know,
+    // other very useful function in seleniumQuery is .waitUntil(),
+    // handy for dealing with user-waiting actions (specially in Ajax enabled pages):
+    String resultsText = $("#resultStats").waitUntil().is(":visible").then().text();
+    System.out.println(resultsText);
+
+    $.quit(); // quits the currently used driver (IE)
+  }
+}
+```
+
+# Throubleshooting `InternetExplorerDriver`
+
+IE Driver has some very frequent exceptions; those are not related to seleniumQuery, but from the driver itself. You'll find some guidelines on how to solve them below.
 
 # Protected Mode exception while launching IE Driver
 
