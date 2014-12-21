@@ -33,19 +33,86 @@ $(".myInput").waitUntil().size().isGreaterThan(7);
 $(".aDivDiv").waitUntil().html().contains("<div>expected</div>");
 ```
 
-##Global Driver and global (static) functions:
 
-- `$.browser.globalDriver()`
- - `$.browser.globalDriver().use(webDriver);`: Sets the browser to be used by `$(".selector")`
- - `$.browser.globalDriver().useFirefox();`
- - `$.browser.globalDriver().useChrome();`
- - `$.browser.globalDriver().useInternetExplorer();`
- - `$.browser.globalDriver().usePhantomJS();`
- - `$.browser.globalDriver().useHtmlUnit();`
-- `$.browser.url();`
- - `$.browser.url("http://www.url.to.go.com");`: Opens a URL
- - `$.browser.url(new File("path/to/localFile.html"));`: Opens a local file as URL
-- `$.browser.sleep(10, TimeUnit.SECONDS);`: Instructs the browser (thread) to wait (sleep) for the given time.
+###Flexible WebDriver builder system
+
+How to setup the `WebDriver`? Simply use our builder. The driver will be instantiated only when first used.
+
+#####Firefox
+
+```java
+$.driver().useFirefox(); // Will set up firefox as driver
+$.url("http://seleniumquery.github.io"); //the driver will be instantiated when this executes
+```
+
+#####Firefox driver with disabled JavaScript
+
+Want `FirefoxDriver` without JavaScript? Just:
+```java
+$.driver().useFirefox().withoutJavaScript(); // when started, Firefox will have JS OFF
+```
+
+#####Chrome, InternetExplorer, PhantomJS drivers
+
+All you have to do is download [their executables](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources) before. Setting them up in seleniumQuery is all too easy:
+
+```java
+// Using Chrome
+$.driver().useChrome(); // will look for chromedriver/exe to you, including in the classpath!
+// Or if you want to set the path yourself
+$.driver().useChrome().withPathToChromeDriver("path/to/chromedriver.exe")
+
+// InternetExplorerDriver
+$.driver().useInternetExplorer(); // we search IEDriverServer.exe for you
+// Or you set the path yourself
+$.driver().useInternetExplorer().withPathToIEDriverServerExe("C:\\IEDriverServer.exe");
+
+// PhantomJS (GhostDriver)
+$.driver().usePhantomJS(); // again, we'll find phantomjs[.exe] to you
+// Or you may set the path yourself
+$.driver().usePhantomJS().withPathToPhantomJS("path/to/phantomjs.exe");
+````
+
+#####HtmlUnit
+
+So many possibilities to set up `HtmlUnitDriver`... If only there was a simple way to use them. Oh, wait:
+
+```java
+// HtmlUnit default (Chrome/JavaScript ON)
+$.driver().useHtmlUnit();
+// Want disabled JavaScript, just call .withoutJavaScript()
+$.driver().useHtmlUnit().withoutJavaScript();
+
+// HtmlUnit emulating Chrome
+$.driver().useHtmlUnit().emulatingChrome();
+$.driver().useHtmlUnit().emulatingChrome().withoutJavaScript();
+// HtmlUnit emulating Firefox
+$.driver().useHtmlUnit().emulatingFirefox(); // could disable JS here as well
+// And IE
+$.driver().useHtmlUnit().emulatingInternetExplorer11(); // JS is disableable as well
+$.driver().useHtmlUnit().emulatingInternetExplorer8(); // JS is disableable as well
+$.driver().useHtmlUnit().emulatingInternetExplorer9(); // JS is disableable as well
+$.driver().useHtmlUnit().emulatingInternetExplorer(); // will pick latest IE
+````
+
+####But there is more
+
+Explore the auto-complete. There are additional options to every driver, such as `.withCapabilities(DesiredCapabilities)` or some specific, such as `.withProfile(FirefoxProfile)` or `.withOptions(ChromeOptions)`.
+
+Finally, if you want to create the `WebDriver` yourself:
+
+```java
+WebDriver myDriver = ...;
+$.driver().use(myDriver);
+```
+
+<br>
+
+# Global functions
+
+- `$.url();` - returns the currently opened URL
+- `$.url("http://www.example.com");` - orders the driver/browser to open `http://www.example.com`
+- `$.url(new File("somewhere/index.html"));` - orders the driver/browser to open `file://.../somewhere/index.html`
 
 #jQuery API and seleniumQuery Support
 
@@ -82,6 +149,7 @@ This is the list of functions currently supported by the seleniumQuery object.
  - [`.prop()`](http://api.jquery.com/prop/) - Get the value of a property for the first element in the set of matched elements or set one or more properties for every matched element.
  - [`.removeAttr()`](http://api.jquery.com/removeAttr/) - Remove an attribute from each element in the set of matched elements.
  - [`.size()`](http://api.jquery.com/size/) - Return the number of elements in the jQuery object.
+ - [`.submit()`](http://api.jquery.com/submit/) - Submits the form the element belongs to.
  - [`.text()`](http://api.jquery.com/text/) - Get the combined text contents of each element in the set of matched elements, including their descendants, or set the text contents of the matched elements.
  - [`.toArray()`](http://api.jquery.com/toArray/) - Retrieve all the elements contained in the jQuery set, as an array.
  - [`.val()`](http://api.jquery.com/val/) - Get the current value of the first element in the set of matched elements or set the value of every matched element.
@@ -140,13 +208,6 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.innerWidth()`](http://api.jquery.com/innerWidth/) - Get the current computed inner width (including padding but not border) for the first element in the set of matched elements or set the inner width of every matched element.
  - [`.insertAfter()`](http://api.jquery.com/insertAfter/) - Insert every element in the set of matched elements after the target.
  - [`.insertBefore()`](http://api.jquery.com/insertBefore/) - Insert every element in the set of matched elements before the target.
- - [`.jquery`](http://api.jquery.com/jquery-2/) - A string containing the jQuery version number.
- - [`jQuery.ajax()`](http://api.jquery.com/jQuery.ajax/) - Perform an asynchronous HTTP (Ajax) request.
- - [`jQuery.ajaxPrefilter()`](http://api.jquery.com/jQuery.ajaxPrefilter/) - Handle custom Ajax options or modify existing options before each request is sent and before they are processed by $.ajax().
- - [`jQuery.ajaxSetup()`](http://api.jquery.com/jQuery.ajaxSetup/) - Set default values for future Ajax requests. Its use is not recommended.
- - [`jQuery.ajaxTransport()`](http://api.jquery.com/jQuery.ajaxTransport/) - Creates an object that handles the actual transmission of Ajax data.
- - [`jQuery.boxModel`](http://api.jquery.com/jQuery.boxModel/) - States if the current page, in the user’s browser, is being rendered using the W3C CSS Box Model. This property was removed in jQuery 1.8. Please try to use feature detection instead.
- - [`jQuery.browser`](http://api.jquery.com/jQuery.browser/) - Contains flags for the useragent, read from navigator.userAgent. This property was removed in jQuery 1.9 and is available only through the jQuery.migrate plugin. Please try to use feature detection instead.
  - [`jQuery.contains()`](http://api.jquery.com/jQuery.contains/) - Check to see if a DOM element is a descendant of another DOM element.
  - [`jQuery.cssHooks`](http://api.jquery.com/jQuery.cssHooks/) - Hook directly into jQuery to override how particular CSS properties are retrieved or set, normalize CSS property naming, or create custom properties.
  - [`jQuery.data()`](http://api.jquery.com/jQuery.data/) - Store arbitrary data associated with the specified element and/or return the value that was set.
@@ -251,15 +312,21 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.width()`](http://api.jquery.com/width/) - Get the current computed width for the first element in the set of matched elements or set the width of every matched element.
 
 
-##Unlikely
+## Highly Unlikely
 
 These functions provide some very specific JavaScript programming tasks and do not represent typical user interactions with the page.
 
+ - [`.jquery`](http://api.jquery.com/jquery-2/) - A string containing the jQuery version number.
+ - [`jQuery.ajax()`](http://api.jquery.com/jQuery.ajax/) - Perform an asynchronous HTTP (Ajax) request.
+ - [`jQuery.ajaxPrefilter()`](http://api.jquery.com/jQuery.ajaxPrefilter/) - Handle custom Ajax options or modify existing options before each request is sent and before they are processed by $.ajax().
+ - [`jQuery.ajaxSetup()`](http://api.jquery.com/jQuery.ajaxSetup/) - Set default values for future Ajax requests. Its use is not recommended.
+ - [`jQuery.ajaxTransport()`](http://api.jquery.com/jQuery.ajaxTransport/) - Creates an object that handles the actual transmission of Ajax data.
+ - [`jQuery.boxModel`](http://api.jquery.com/jQuery.boxModel/) - States if the current page, in the user’s browser, is being rendered using the W3C CSS Box Model. This property was removed in jQuery 1.8. Please try to use feature detection instead.
+ - [`jQuery.browser`](http://api.jquery.com/jQuery.browser/) - Contains flags for the useragent, read from navigator.userAgent. This property was removed in jQuery 1.9 and is available only through the jQuery.migrate plugin. Please try to use feature detection instead.
  - [`.slideDown()`](http://api.jquery.com/slideDown/) - Display the matched elements with a sliding motion.
  - [`.slideToggle()`](http://api.jquery.com/slideToggle/) - Display or hide the matched elements with a sliding motion.
  - [`.slideUp()`](http://api.jquery.com/slideUp/) - Hide the matched elements with a sliding motion.
  - [`.stop()`](http://api.jquery.com/stop/) - Stop the currently-running animation on the matched elements.
- - [`.submit()`](http://api.jquery.com/submit/) - Bind an event handler to the “submit” JavaScript event, or trigger that event on an element.
  - [`.toggle()`](http://api.jquery.com/toggle/) - Display or hide the matched elements.
  - [`.toggle()`](http://api.jquery.com/toggle-event/) - Bind two or more handlers to the matched elements, to be executed on alternate clicks.
  - [`.triggerHandler()`](http://api.jquery.com/triggerHandler/) - Execute all handlers attached to an element for an event.
