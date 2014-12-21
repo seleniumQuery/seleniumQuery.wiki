@@ -21,7 +21,6 @@ Below the jQuery selectors and, when applicable, comments about their support un
 ###Selectors
 
 - [`All Selector (“*”)`](http://api.jquery.com/all-selector/) - Selects all elements.
-- ~~[`:animated Selector`](http://api.jquery.com/animated-selector/) - Select all elements that are in the progress of an animation at the time the selector is run.~~
 - [`Attribute Contains Prefix Selector [name|="value"]`](http://api.jquery.com/attribute-contains-prefix-selector/) - Selects elements that have the specified attribute with a value either equal to a given string or starting with that string followed by a hyphen (-).
 - [`Attribute Contains Selector [name*="value"]`](http://api.jquery.com/attribute-contains-selector/) - Selects elements that have the specified attribute with a value containing the a given substring.
 - [`Attribute Contains Word Selector [name~="value"]`](http://api.jquery.com/attribute-contains-word-selector/) - Selects elements that have the specified attribute with a value containing a given word, delimited by spaces.
@@ -121,6 +120,7 @@ They are only unsupported in the `$(selector)` constructor function. **They are 
 
 ###jQuery Extension
 
+- ~~[`:animated Selector`](http://api.jquery.com/animated-selector/) - Select all elements that are in the progress of an animation at the time the selector is run.~~
 - [~~`:focus`~~](http://api.jquery.com/focus-selector/) - Selects element if it is currently focused.
 - [~~`:focusable`~~](http://api.jqueryui.com/focusable-selector/) - **From [jQuery UI](http://api.jqueryui.com/category/selectors/)**. Selects elements which can be focused.
 - [~~`:hidden`~~](http://api.jquery.com/hidden-selector/) - Selects all elements that are hidden.
