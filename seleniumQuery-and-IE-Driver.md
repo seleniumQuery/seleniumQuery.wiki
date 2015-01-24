@@ -8,7 +8,7 @@ Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](
 
 # Using Internet Explorer as WebDriver in seleniumQuery
 
-After downloading the `IEDriverServer.exe`, you can place it on the classpath ([as the demo project does](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources)), and then all you need to do is call `.useInternetExplorer()`:
+After downloading the `IEDriverServer.exe`, you can place it on the classpath ([as the demo project does](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources) - [download and run it if you are having trouble](https://github.com/seleniumQuery/seleniumQuery-demos)), and then all you need to do is call `.useInternetExplorer()`:
 
 ```java
 import static io.github.seleniumquery.SeleniumQuery.$; // this will allow the short syntax
