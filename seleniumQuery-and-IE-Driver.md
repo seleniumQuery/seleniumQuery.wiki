@@ -92,7 +92,7 @@ This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14
 DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();
 ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
 WebDriver ieDriver = new InternetExplorerDriver(ieCapabilities);
-$.browser.setDefaultBrowser(ieDriver);
+$.driver().use(ieDriver);
 ```
 But be warned this can make your driver close/break/fault for no apparent reason.
 
