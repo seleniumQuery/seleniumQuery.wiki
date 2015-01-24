@@ -89,6 +89,7 @@ This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14
 ## If you can't change the security level:
 
 ```java
+System.setProperty("webdriver.ie.driver", IEDriverLocation);
 DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();
 ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
 WebDriver ieDriver = new InternetExplorerDriver(ieCapabilities);
@@ -112,6 +113,7 @@ System.setProperty("webdriver.ie.driver", IEDriverLocation);
 DesiredCapabilities caps = DesiredCapabilities.internetExplorer();
 caps.setCapability("ignoreZoomSetting", true);
 WebDriver ieDriver = new InternetExplorerDriver(caps);
+$.driver().use(ieDriver);
 ```
 
 #Unable to get browser
@@ -122,7 +124,7 @@ If you get a:
 > org.openqa.selenium.NoSuchWindowException: Unable to get browser (WARNING: The server did not provide any stacktrace information)
 Right off the start of the driver,
 
-**Fix:** Have you set all your protected mode to the same value? If the answer is yes, then try setting them all to DISABLED.
+**Fix:** Have you set all your protected mode to the same value (as explained above)? If the answer is yes, then try setting them all to DISABLED.
 
 If that didn't solve the problem, make sure you go follow all the steps in the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part of the selenium IE Driver wiki.
 
@@ -141,6 +143,8 @@ In that case, **follow the steps below to fix it**:
 </a>
 
 #More info
+
+If you feel there's anything seleniumQuery can do to help or make the configuration of the InternetExplorerDriver easier (such as capturing the exceptions and rethrowing with better explanation, or any in other way), go ahead and [open an issue](https://github.com/seleniumQuery/seleniumQuery/issues/new).
 
 As you may find out, IE Driver occasionally may show some erros. You can find more info on:
 
