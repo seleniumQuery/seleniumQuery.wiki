@@ -15,36 +15,35 @@ import static org.junit.Assert.assertThat;
 public class SeleniumQueryPluginTest {
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         $.driver().useHtmlUnit();
         $.url("http://www.google.com");
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown()  {
         $.quit();
     }
 
     @Test
-    public void as__should_accept_a_seleniumQueryPlugin_argument() throws Exception {
-        // given
-        // when
-        SeleniumQueryObject sq = $("div");
-        int theSize = sq.as(Sizer.SIZER).gimmeTheSize();
-        // then
-        assertThat(theSize, is(9999999)); // I don't know how many divs there are there
-                                          // just check and change this for the test to pass
+    public void as_SIZER_plugin_example() {
+        int theSize = $("div").as(Sizer.SIZER).gimmeTheSize();
+
+        assertThat(theSize, is(9999));
+        /* I don't know how many divs there are there, thus the '9999'
+           just check and change this for the test to pass */
     }
 
 }
 
 // the plugin class
 class Sizer {
-    public static final SeleniumQueryPlugin<Sizer> SIZER = new SeleniumQueryPlugin<Sizer>() {
-        @Override
-        public Sizer as(SeleniumQueryObject seleniumQueryObject) {
-            return new Sizer(seleniumQueryObject);
-        }
+    public static final SeleniumQueryPlugin<Sizer> SIZER =
+        new SeleniumQueryPlugin<Sizer>() {
+            @Override
+            public Sizer as(SeleniumQueryObject seleniumQueryObject) {
+                return new Sizer(seleniumQueryObject);
+            }
     };
 
     private SeleniumQueryObject seleniumQueryObject;
