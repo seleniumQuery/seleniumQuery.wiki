@@ -39,13 +39,13 @@ In the future:
 ~~When given a CSS selector, seleniumQuery parses it into both a CSS enhanced selector and a XPath expression.~~
 
 ~~If the given CSS selector:~~
-~~- ...can be dealt by the browser's native CSS, then seleniumQuery handles it to the browser.~~
-~~- ...has enhanced selectors,~~
-~~  - seleniumQuery checks if the converted XPath expression can fully handle it.~~
-~~    - If so, seleniumQuery handles the XPath expression to the browser.~~
-~~    - If not, seleniumQuery checks if it could be handled by an intersection of the CSS and the XPath results;~~
-~~      - If it can be handled, seleniumQuery queries through the CSS, queries through the XPath and returns their intersection.~~
-~~      - If it can't be handled, seleniumQuery picks the selector/expr that has the least element filters**, executes it, and then filters.~~
+- ~~...can be dealt by the browser's native CSS, then seleniumQuery handles it to the browser.~~
+- ~~...has enhanced selectors,~~
+  - ~~seleniumQuery checks if the converted XPath expression can fully handle it.~~
+    - ~~If so, seleniumQuery handles the XPath expression to the browser.~~
+    - ~~If not, seleniumQuery checks if it could be handled by an intersection of the CSS and the XPath results;~~
+      - ~~If it can be handled, seleniumQuery queries through the CSS, queries through the XPath and returns their intersection.~~
+      - ~~If it can't be handled, seleniumQuery picks the selector/expr that has the least element filters**, executes it, and then filters.~~
       
       
 ~~** Element filters iterate through every item in the set, removing them if they don't match the selector.~~
