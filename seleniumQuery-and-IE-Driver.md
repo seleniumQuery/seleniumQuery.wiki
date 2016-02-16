@@ -8,7 +8,35 @@ Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](
 
 # Using Internet Explorer as WebDriver in seleniumQuery
 
-After downloading the `IEDriverServer.exe`, you can place it on the classpath ([as the demo project does](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources) - [download and run it if you are having trouble](https://github.com/seleniumQuery/seleniumQuery-demos)), and then all you need to do is call `.useInternetExplorer()`:
+**Download the latest** `IEDriverServer.exe` release at http://selenium-release.storage.googleapis.com/index.html and place it:
+
+  - (1) on the classpath of your project; or
+  - (2) on the path specified by the `webdriver.ie.driver` system property; or
+  - (3) on a folder in the system's PATH variable; or
+  - (4) wherever and set the path via
+
+    ```java
+    // using seleniumQuery to instantiate IE with the .exe not on the path or classpath
+    $.driver().useInternetExplorer().withPathToIEDriverServerExe("other/path/to/IEDriverServer.exe");
+    // then proceed as usual...
+    $.url("http://www.google.com");
+    ...
+    ```
+
+If you are using other framework or already have an instance of the driver, just do:
+
+    ```java
+    // a previously built/started WebDriver
+    WebDriver ieDriver = new InternetExplorerDriver();
+
+    // can be decorated by seleniumQuery right away, with no side-effects to your current environment
+    $.driver().use(ieDriver);
+    // then proceed as usual...
+    $.url("http://www.google.com");
+    ...
+    ```
+
+# Full program example
 
 ```java
 import static io.github.seleniumquery.SeleniumQuery.$; // this will allow the short syntax
@@ -34,19 +62,6 @@ public class SeleniumQueryExample {
   }
 }
 ```
-
-Remember, you can download the latest `IEDriverServer.exe` release at http://selenium-release.storage.googleapis.com/index.html and place it:
-
-  - (1) on the classpath of your project; or
-  - (2) on the path specified by the `webdriver.ie.driver` system property; or
-  - (3) on a folder in the system's PATH variable; or
-  - (4) wherever and set the path via
-
-    ```java
-    $.driver().useInternetExplorer().withPathToIEDriverServerExe("other/path/to/IEDriverServer.exe");
-    ```
-
-And you're good to go.
 
 # Throubleshooting `InternetExplorerDriver`
 
