@@ -25,16 +25,16 @@ Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](
 
 If you are using other framework or already have an instance of the driver, just do:
 
-    ```java
-    // a previously built/started WebDriver
-    WebDriver ieDriver = new InternetExplorerDriver();
+```java
+// a previously built/started WebDriver
+WebDriver ieDriver = new InternetExplorerDriver();
 
-    // can be decorated by seleniumQuery right away, with no side-effects to your current environment
-    $.driver().use(ieDriver);
-    // then proceed as usual...
-    $.url("http://www.google.com");
-    ...
-    ```
+// can be decorated by seleniumQuery right away, with no side-effects to your current environment
+$.driver().use(ieDriver);
+// then proceed as usual...
+$.url("http://www.google.com");
+...
+```
 
 # Full program example
 
