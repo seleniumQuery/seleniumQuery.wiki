@@ -86,4 +86,4 @@ Make sure you have the latest dependency on:
 - [selenium-java](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.seleniumhq.selenium%22%20AND%20a%3A%22selenium-java%22)
 - [selenium-chrome-driver](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.seleniumhq.selenium%22%20AND%20a%3A%22selenium-chrome-driver%22)
 
-And you are using the [**latest Chrome Driver executable**](http://chromedriver.storage.googleapis.com/index.html).
+And you are using the [**latest Chrome Driver executable (chromedriver.exe)**](http://chromedriver.storage.googleapis.com/index.html).
