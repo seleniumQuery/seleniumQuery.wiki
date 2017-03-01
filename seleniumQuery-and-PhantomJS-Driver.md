@@ -13,3 +13,24 @@ or
 String phantomJsPath = "C:\\myFiles\\phantomjs_evenRenamed.exe";
 $.driver().usePhantomJS().withPathToPhantomJsExe(phantomJsPath );
 ```
+
+
+# Error:
+
+    java.lang.NoClassDefFoundError: Could not initialize class org.openqa.selenium.os.Kernel32
+
+and
+
+    java.lang.UnsatisfiedLinkError: Can't obtain updateLastError method for class com.sun.jna.Native
+
+Solution based on: http://stackoverflow.com/a/21679005/1850609
+
+Simply added to maven command-line: `-Djna.nosys=true`
+
+So, if it was:
+
+    mvn clean test
+
+Now it is:
+
+    mvn clean test -Djna.nosys=true
