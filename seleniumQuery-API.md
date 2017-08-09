@@ -8,9 +8,9 @@ Adding cross-driver/cross-browser support is among our highest priority goals an
 
 **Every function in seleniumQuery is expected to produce the same outcome in any driver.** If differences exist, the documentation will state them.
 
-#API
+# API
 
-##Waiting/Ajax functions
+## Waiting/Ajax functions
 
 In order to handle interactions with Ajax-enabled pages, you can use the `.waitUntil()` function:
 
@@ -34,25 +34,25 @@ $(".aDivDiv").waitUntil().html().contains("<div>expected</div>");
 ```
 
 
-###Flexible WebDriver builder system
+### Flexible WebDriver builder system
 
 How to setup the `WebDriver`? Simply use our builder. The driver will be instantiated only when first used.
 
-#####Firefox
+##### Firefox
 
 ```java
 $.driver().useFirefox(); // Will set up firefox as driver
 $.url("http://seleniumquery.github.io"); //the driver will be instantiated when this executes
 ```
 
-#####Firefox driver with disabled JavaScript
+##### Firefox driver with disabled JavaScript
 
 Want `FirefoxDriver` without JavaScript? Just:
 ```java
 $.driver().useFirefox().withoutJavaScript(); // when started, Firefox will have JS OFF
 ```
 
-#####Chrome, InternetExplorer, PhantomJS drivers
+##### Chrome, InternetExplorer, PhantomJS drivers
 
 All you have to do is download [their executables](https://github.com/seleniumQuery/seleniumQuery-demos/tree/master/src/main/resources) before. Setting them up in seleniumQuery is all too easy:
 
@@ -73,7 +73,7 @@ $.driver().usePhantomJS(); // again, we'll find phantomjs[.exe] to you
 $.driver().usePhantomJS().withPathToPhantomJS("path/to/phantomjs.exe");
 ````
 
-#####HtmlUnit
+##### HtmlUnit
 
 So many possibilities to set up `HtmlUnitDriver`... If only there was a simple way to use them. Oh, wait:
 
@@ -89,13 +89,10 @@ $.driver().useHtmlUnit().emulatingChrome().withoutJavaScript();
 // HtmlUnit emulating Firefox
 $.driver().useHtmlUnit().emulatingFirefox(); // could disable JS here as well
 // And IE
-$.driver().useHtmlUnit().emulatingInternetExplorer11(); // JS is disableable as well
-$.driver().useHtmlUnit().emulatingInternetExplorer8(); // JS is disableable as well
-$.driver().useHtmlUnit().emulatingInternetExplorer9(); // JS is disableable as well
-$.driver().useHtmlUnit().emulatingInternetExplorer(); // will pick latest IE
+$.driver().useHtmlUnit().emulatingInternetExplorer(); // JS is disableable also
 ````
 
-####But there is more
+#### But there is more
 
 Explore the auto-complete. There are additional options to every driver, such as `.withCapabilities(DesiredCapabilities)` or some specific, such as `.withProfile(FirefoxProfile)` or `.withOptions(ChromeOptions)`.
 
@@ -114,18 +111,18 @@ $.driver().use(myDriver);
 - `$.url("http://www.example.com");` - orders the driver/browser to open `http://www.example.com`
 - `$.url(new File("somewhere/index.html"));` - orders the driver/browser to open `file://.../somewhere/index.html`
 
-#jQuery API and seleniumQuery Support
+# jQuery API and seleniumQuery Support
 
 Below the current jQuery API and, when applicable, comments about their support (if any) under seleniumQuery.
 
-##[Properties](http://api.jquery.com/category/properties/)
+## [Properties](http://api.jquery.com/category/properties/)
 
 - [`.length`](http://api.jquery.com/length/) - The number of elements in the jQuery object.
     - This functionality is available through the `.size()` function.
 - [`.selector`](http://api.jquery.com/selector/) - A selector representing selector passed to jQuery(), if any, when creating the original set.
     - This functionality is available through the `.getBy()` function and, as `.selector` was, depending on the context, is not always available.
  
-###Supported Functions
+### Supported Functions
 
 This is the list of functions currently supported by the seleniumQuery object.
 
@@ -338,22 +335,22 @@ These functions provide some very specific JavaScript programming tasks and do n
  - [`.wrapAll()`](http://api.jquery.com/wrapAll/) - Wrap an HTML structure around all elements in the set of matched elements.
  - [`.wrapInner()`](http://api.jquery.com/wrapInner/) - Wrap an HTML structure around the content of each element in the set of matched elements.
 
-##Not applicable
+## Not applicable
 
 The functions here will not be supported in seleniumQuery. You can find the reason for each one below.
 
-###Callbacks Object
+### Callbacks Object
 The [`Callbacks`](http://api.jquery.com/category/callbacks-object/) object consists in a utility object to manage callback lists. It is aimed to support JavaScript development, thus not relevant to seleniumQuery.
  
 - [`jQuery.Callbacks()`](http://api.jquery.com/jQuery.Callbacks/), [`callbacks.add()`](http://api.jquery.com/callbacks.add/), [`callbacks.disable()`](http://api.jquery.com/callbacks.disable/), [`callbacks.disabled()`](http://api.jquery.com/callbacks.disabled/), [`callbacks.empty()`](http://api.jquery.com/callbacks.empty/), [`callbacks.fire()`](http://api.jquery.com/callbacks.fire/), [`callbacks.fired()`](http://api.jquery.com/callbacks.fired/), [`callbacks.fireWith()`](http://api.jquery.com/callbacks.fireWith/), [`callbacks.has()`](http://api.jquery.com/callbacks.has/), [`callbacks.lock()`](http://api.jquery.com/callbacks.lock/), [`callbacks.locked()`](http://api.jquery.com/callbacks.locked/), [`callbacks.remove()`](http://api.jquery.com/callbacks.remove/).
  
-###Event Object
+### Event Object
 
 In seleniumQuery we inspect events effects from the user perspective i.e. from their visible effects on the page. We do not handle events directly, thus making the `event` object not relevant.
 
 - [`event.currentTarget`](http://api.jquery.com/event.currentTarget/), [`event.data`](http://api.jquery.com/event.data/), [`event.delegateTarget`](http://api.jquery.com/event.delegateTarget/), [`event.isDefaultPrevented()`](http://api.jquery.com/event.isDefaultPrevented/), [`event.isImmediatePropagationStopped()`](http://api.jquery.com/event.isImmediatePropagationStopped/), [`event.isPropagationStopped()`](http://api.jquery.com/event.isPropagationStopped/), [`event.metaKey`](http://api.jquery.com/event.metaKey/), [`event.namespace`](http://api.jquery.com/event.namespace/), [`event.pageX`](http://api.jquery.com/event.pageX/), [`event.pageY`](http://api.jquery.com/event.pageY/), [`event.preventDefault()`](http://api.jquery.com/event.preventDefault/), [`event.relatedTarget`](http://api.jquery.com/event.relatedTarget/), [`event.result`](http://api.jquery.com/event.result/), [`event.stopImmediatePropagation()`](http://api.jquery.com/event.stopImmediatePropagation/), [`event.stopPropagation()`](http://api.jquery.com/event.stopPropagation/), [`event.target`](http://api.jquery.com/event.target/), [`event.timeStamp`](http://api.jquery.com/event.timeStamp/), [`event.type`](http://api.jquery.com/event.type/), [`event.which`](http://api.jquery.com/event.which/).
 
-###Deferred Object
+### Deferred Object
 
 The [`Deferred` object](http://api.jquery.com/category/deferred-object/), is a utility object intended to support JavaScript development, not applicable to seleniumQuery.
 
