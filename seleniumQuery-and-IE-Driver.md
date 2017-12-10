@@ -1,7 +1,7 @@
 This wiki page is about seleniumQuery and IE (Internet Explorer) as Driver/WebDriver/Browser.
 ***
 
-Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](https://code.google.com/p/selenium/wiki/InternetExplorerDriver), specially the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part - if you go through it, you most likely won't run into trouble!
+Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver), specially the [**Required Configuration**](https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver#required-configuration) part - if you go through it, you most likely won't run into trouble!
 
 
 ***
