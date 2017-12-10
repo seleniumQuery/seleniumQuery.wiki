@@ -84,23 +84,26 @@ Some solutions are found below.
 And as stated in [https://code.google.com/p/selenium/issues/detail?id=1795](https://code.google.com/p/selenium/issues/detail?id=1795), in IE, go to `Tools` -> `Internet Options` -> `Security Tab` and set all zones to the same protected mode (can be enabled or disabled).
 
 <a href="http://seleniumquery.github.io/images/ie-driver-protected-mode-disable.png" target="_blank">
+
 ![Security zones](http://seleniumquery.github.io/images/ie-driver-protected-mode-disable.png)
+
 </a>
 
 This is also explained in a [stackoverflow answer](http://stackoverflow.com/a/14957443/1850609):
 
 > It needs to set same Security level in all zones. To do that follow the steps below:
-
+>
 > 1. Open IE
 > 2. Go to Tools -> Internet Options -> Security
 > 3. Set all zones to the same protected mode, enabled or disabled should not matter.
-
+>
 > Finally, set Zoom level to 100% by right clicking on the gear located at the top right corner and enabling the status-bar.
 > Default zoom level is now displayed at the lower right.
 
 
 
 ----
+
 ## If you can't change the security level:
 
 ```java
@@ -110,6 +113,7 @@ ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNOR
 WebDriver ieDriver = new InternetExplorerDriver(ieCapabilities);
 $.driver().use(ieDriver);
 ```
+
 But be warned this can make your driver close/break/fault for no apparent reason.
 
 
@@ -136,7 +140,9 @@ $.driver().use(ieDriver);
 This is one of the worst errors, as it gives no clue about what is happening.
 
 If you get a:
+
 > org.openqa.selenium.NoSuchWindowException: Unable to get browser (WARNING: The server did not provide any stacktrace information)
+
 Right off the start of the driver,
 
 **Fix:** Have you set all your protected mode to the same value (as explained above)? If the answer is yes, then try setting them all to DISABLED.
@@ -145,13 +151,17 @@ If that didn't solve the problem, make sure you go follow all the steps in the [
 
 # InvalidSelectorException: "The xpath expression ... cannot be evaluated or does notresult in a WebElement"
 
-If your XPath expression is correct, the exception above may rise if the HTML page is a **local file**.
+This error also manifestates as:
+
+> Internet Explorer restricted this webpage from running scripts or ActiveX controls.
+
+If you are using XPath (which seleniumQuery does), or similar cases, the exception above may rise if the HTML page is a **local file**.
 
 In that case, **follow the steps below to fix it**:
 
 - Go to `Tools` -> `Internet Options`
 - Open the `Advanced` tab
-- Look for the `Security` group and check "Allow active content to run in files on My Computer*", as shown in the screenshot below:
+- Look for the `Security` group and check `"Allow active content to run in files on My Computer*"`, as shown in the screenshot below:
 
 
 <a href="http://seleniumquery.github.io/images/ie-tools-advanced-enable-local-activex.jpg" target="_blank">
