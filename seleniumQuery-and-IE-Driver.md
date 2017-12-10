@@ -159,7 +159,7 @@ If you are using XPath (which seleniumQuery does), or similar cases, the excepti
 
 In that case, **follow the steps below to fix it**:
 
-- Go to `Tools` -> `Internet Options`
+- On Internet Explorer, go to `Tools` (top right corner) -> `Internet Options`
 - Open the `Advanced` tab
 - Look for the `Security` group and check `"Allow active content to run in files on My Computer*"`, as shown in the screenshot below:
 
