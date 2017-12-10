@@ -63,9 +63,16 @@ public class SeleniumQueryExample {
 }
 ```
 
+<br>
+
+
 # Throubleshooting `InternetExplorerDriver`
 
 IE Driver has some very frequent exceptions; those are not related to seleniumQuery, but from the driver itself. You'll find some guidelines on how to solve them below.
+
+<br>
+
+
 
 # Protected Mode exception while launching IE Driver
 
@@ -116,6 +123,11 @@ $.driver().use(ieDriver);
 
 But be warned this can make your driver close/break/fault for no apparent reason.
 
+<br><br>
+
+
+
+
 
 # Zoom level error while launching Internet Explorer
 
@@ -135,6 +147,12 @@ WebDriver ieDriver = new InternetExplorerDriver(caps);
 $.driver().use(ieDriver);
 ```
 
+<br><br>
+
+
+
+
+
 # Unable to get browser
 
 This is one of the worst errors, as it gives no clue about what is happening.
@@ -148,6 +166,42 @@ Right off the start of the driver,
 **Fix:** Have you set all your protected mode to the same value (as explained above)? If the answer is yes, then try setting them all to DISABLED.
 
 If that didn't solve the problem, make sure you go follow all the steps in the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part of the selenium IE Driver wiki.
+
+<br><br>
+
+
+
+
+
+# NoSuchWindowException: Currently focused window has been closed.
+
+When you attempt to interact with a selenium element, you get:
+
+> Exception in thread "main" org.openqa.selenium.NoSuchWindowException: Currently focused window has been closed.
+
+Make sure you have changed the **protected mode** (see above:  https://github.com/seleniumQuery/seleniumQuery/wiki/seleniumQuery-and-IE-Driver#change-the-protected-mode-in-all-zones).
+
+Also, again, did you execute all steps of the [Required Configuration](https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver#required-configuration)?
+
+In case you are in doubt, the last point:
+
+> - For IE 11 only, you will need to set a registry entry on the target computer so that the driver can maintain a connection to the instance of Internet Explorer it creates. For 32-bit Windows installations, the key you must examine in the registry editor is `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BFCACHE`. For 64-bit Windows installations, the key is `HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BFCACHE`. Please note that the `FEATURE_BFCACHE` subkey may or may not be present, and should be created if it is not present. Important: Inside this key, create a `DWORD` value named iexplore.exe with the value of `0`.
+
+Is the same as executing a `.reg` file with this content (example for the windows 64 bits above):
+
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BFCACHE]
+"iexplore.exe"=dword:00000000
+
+```
+
+<br><br>
+
+
+
+
 
 # InvalidSelectorException: "The xpath expression ... cannot be evaluated or does notresult in a WebElement"
 
@@ -169,6 +223,12 @@ In that case, **follow the steps below to fix it**:
 ![Enable ActiveX Locallye on IE](http://seleniumquery.github.io/images/ie-tools-advanced-enable-local-activex.jpg)
 
 </a>
+
+<br><br>
+
+
+
+
 
 # More info
 
