@@ -131,7 +131,7 @@ WebDriver ieDriver = new InternetExplorerDriver(caps);
 $.driver().use(ieDriver);
 ```
 
-#Unable to get browser
+# Unable to get browser
 
 This is one of the worst errors, as it gives no clue about what is happening.
 
@@ -143,7 +143,7 @@ Right off the start of the driver,
 
 If that didn't solve the problem, make sure you go follow all the steps in the [**Required Configuration**](https://code.google.com/p/selenium/wiki/InternetExplorerDriver#Required_Configuration) part of the selenium IE Driver wiki.
 
-#InvalidSelectorException: "The xpath expression ... cannot be evaluated or does notresult in a WebElement"
+# InvalidSelectorException: "The xpath expression ... cannot be evaluated or does notresult in a WebElement"
 
 If your XPath expression is correct, the exception above may rise if the HTML page is a **local file**.
 
@@ -153,11 +153,14 @@ In that case, **follow the steps below to fix it**:
 - Open the `Advanced` tab
 - Look for the `Security` group and check "Allow active content to run in files on My Computer*", as shown in the screenshot below:
 
+
 <a href="http://seleniumquery.github.io/images/ie-tools-advanced-enable-local-activex.jpg" target="_blank">
+
 ![Enable ActiveX Locallye on IE](http://seleniumquery.github.io/images/ie-tools-advanced-enable-local-activex.jpg)
+
 </a>
 
-#More info
+# More info
 
 If you feel there's anything seleniumQuery can do to help or make the configuration of the InternetExplorerDriver easier (such as capturing the exceptions and rethrowing with better explanation, or any in other way), go ahead and [open an issue](https://github.com/seleniumQuery/seleniumQuery/issues/new).
 
