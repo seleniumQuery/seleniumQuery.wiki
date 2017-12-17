@@ -58,10 +58,12 @@ This is the list of functions currently supported by the seleniumQuery object.
 
  - [`.attr()`](http://api.jquery.com/attr/) - Get the value of an attribute for the first element in the set of matched elements or set one or more attributes for every matched element.
  - [`.children()`](http://api.jquery.com/children/) - Get the children of each element in the set of matched elements, optionally filtered by a selector.
- - [`.click()`](http://api.jquery.com/click/) - Bind an event handler to the “click” JavaScript event, or trigger that event on an element.
+ - [`.click()`](http://api.jquery.com/click/) - Click on an element.
+ - [`.dblclick()`](http://api.jquery.com/dblclick/) - Double click on an element.
  - [`.each()`](http://api.jquery.com/each/) - Iterate over a jQuery object, executing a function for each matched element.
  - [`.end()`](http://api.jquery.com/end/) - End the most recent filtering operation in the current chain and return the set of matched elements to its previous state.
  - [`.eq()`](http://api.jquery.com/eq/) - Reduce the set of matched elements to the one at the specified index.
+ - [`.filter()`](http://api.jquery.com/filter/) - Reduce the set of matched elements to those that match the selector or pass the function’s test.
  - [`.find()`](http://api.jquery.com/find/) - Get the descendants of each element in the current set of matched elements, filtered by a selector, jQuery object, or element.
  - [`.first()`](http://api.jquery.com/first/) - Reduce the set of matched elements to the first in the set.
  - [`.focus()`](http://api.jquery.com/focus/) - Bind an event handler to the “focus” JavaScript event, or trigger that event on an element.
@@ -71,6 +73,7 @@ This is the list of functions currently supported by the seleniumQuery object.
  - [`.is()`](http://api.jquery.com/is/) - Check the current matched set of elements against a selector, element, or jQuery object and return true if at least one of these elements matches the given arguments.
  - [`jQuery()`](http://api.jquery.com/jQuery/) - Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.
  - [`.last()`](http://api.jquery.com/last/) - Reduce the set of matched elements to the final one in the set.
+ - [`.map()`](http://api.jquery.com/map/) - Pass each element in the current matched set through a function, producing a new seleniumQuery object containing the return values.
  - [`.not()`](http://api.jquery.com/not/) - Remove elements from the set of matched elements.
  - [`.parent()`](http://api.jquery.com/parent/) - Get the parent of each element in the current set of matched elements, optionally filtered by a selector.
  - [`.prop()`](http://api.jquery.com/prop/) - Get the value of a property for the first element in the set of matched elements or set one or more properties for every matched element.
@@ -81,12 +84,71 @@ This is the list of functions currently supported by the seleniumQuery object.
  - [`.toArray()`](http://api.jquery.com/toArray/) - Retrieve all the elements contained in the jQuery set, as an array.
  - [`.val()`](http://api.jquery.com/val/) - Get the current value of the first element in the set of matched elements or set the value of every matched element.
  
-###Usupported Functions
+### Usupported Functions
 
 Functions listed here are yet to be evaluated if they will be added to seleniumQuery or not.
 
  - [`.add()`](http://api.jquery.com/add/) - Add elements to the set of matched elements.
  - [`.addBack()`](http://api.jquery.com/addBack/) - Add the previous set of elements on the stack to the current set, optionally filtered by a selector.
+ - [`.andSelf()`](http://api.jquery.com/andSelf/) - Add the previous set of elements on the stack to the current set.
+ - [`.closest()`](http://api.jquery.com/closest/) - For each element in the set, get the first element that matches the selector by testing the element itself and traversing up through its ancestors in the DOM tree.
+ - [`.contents()`](http://api.jquery.com/contents/) - Get the children of each element in the set of matched elements, including text and comment nodes.
+ - [`.context`](http://api.jquery.com/context/) - The DOM node context originally passed to jQuery(); if none was passed then context will likely be the document.
+ - [`.css()`](http://api.jquery.com/css/) - Get the value of a style property for the first element in the set of matched elements or set one or more CSS properties for every matched element.
+ - [`.data()`](http://api.jquery.com/data/) - Store arbitrary data associated with the matched elements or return the value at the named data store for the first element in the set of matched elements.
+ - [`.focusin()`](http://api.jquery.com/focusin/) - Bind an event handler to the “focusin” event.
+ - [`.focusout()`](http://api.jquery.com/focusout/) - Bind an event handler to the “focusout” JavaScript event.
+ - [`.has()`](http://api.jquery.com/has/) - Reduce the set of matched elements to those that have a descendant that matches the selector or DOM element.
+ - [`.height()`](http://api.jquery.com/height/) - Get the current computed height for the first element in the set of matched elements or set the height of every matched element.
+ - [`.hover()`](http://api.jquery.com/hover/) - Bind one or two handlers to the matched elements, to be executed when the mouse pointer enters and leaves the elements.
+ - [`.index()`](http://api.jquery.com/index/) - Search for a given element from among the matched elements.
+ - [`.innerHeight()`](http://api.jquery.com/innerHeight/) - Get the current computed height for the first element in the set of matched elements, including padding but not border.
+ - [`.innerWidth()`](http://api.jquery.com/innerWidth/) - Get the current computed inner width (including padding but not border) for the first element in the set of matched elements or set the inner width of every matched element.
+ - [`jQuery.contains()`](http://api.jquery.com/jQuery.contains/) - Check to see if a DOM element is a descendant of another DOM element.
+ - [`jQuery.globalEval()`](http://api.jquery.com/jQuery.globalEval/) - Execute some JavaScript code globally.
+ - [`.keydown()`](http://api.jquery.com/keydown/) - Bind an event handler to the “keydown” JavaScript event, or trigger that event on an element.
+ - [`.keypress()`](http://api.jquery.com/keypress/) - Bind an event handler to the “keypress” JavaScript event, or trigger that event on an element.
+ - [`.keyup()`](http://api.jquery.com/keyup/) - Bind an event handler to the “keyup” JavaScript event, or trigger that event on an element.
+ - [`.length`](http://api.jquery.com/length/) - The number of elements in the jQuery object.
+ - [`.mousedown()`](http://api.jquery.com/mousedown/) - Bind an event handler to the “mousedown” JavaScript event, or trigger that event on an element.
+ - [`.mouseenter()`](http://api.jquery.com/mouseenter/) - Bind an event handler to be fired when the mouse enters an element, or trigger that handler on an element.
+ - [`.mouseleave()`](http://api.jquery.com/mouseleave/) - Bind an event handler to be fired when the mouse leaves an element, or trigger that handler on an element.
+ - [`.mousemove()`](http://api.jquery.com/mousemove/) - Bind an event handler to the “mousemove” JavaScript event, or trigger that event on an element.
+ - [`.mouseout()`](http://api.jquery.com/mouseout/) - Bind an event handler to the “mouseout” JavaScript event, or trigger that event on an element.
+ - [`.mouseover()`](http://api.jquery.com/mouseover/) - Bind an event handler to the “mouseover” JavaScript event, or trigger that event on an element.
+ - [`.mouseup()`](http://api.jquery.com/mouseup/) - Bind an event handler to the “mouseup” JavaScript event, or trigger that event on an element.
+ - [`.next()`](http://api.jquery.com/next/) - Get the immediately following sibling of each element in the set of matched elements. If a selector is provided, it retrieves the next sibling only if it matches that selector.
+ - [`.nextAll()`](http://api.jquery.com/nextAll/) - Get all following siblings of each element in the set of matched elements, optionally filtered by a selector.
+ - [`.nextUntil()`](http://api.jquery.com/nextUntil/) - Get all following siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object passed.
+ - [`.offset()`](http://api.jquery.com/offset/) - Get the current coordinates of the first element, or set the coordinates of every element, in the set of matched elements, relative to the document.
+ - [`.offsetParent()`](http://api.jquery.com/offsetParent/) - Get the closest ancestor element that is positioned.
+ - [`.outerHeight()`](http://api.jquery.com/outerHeight/) - Get the current computed height for the first element in the set of matched elements, including padding, border, and optionally margin. Returns a number (without “px”) representation of the value or null if called on an empty set of elements.
+ - [`.outerWidth()`](http://api.jquery.com/outerWidth/) - Get the current computed width for the first element in the set of matched elements, including padding and border.
+ - [`.parents()`](http://api.jquery.com/parents/) - Get the ancestors of each element in the current set of matched elements, optionally filtered by a selector.
+ - [`.parentsUntil()`](http://api.jquery.com/parentsUntil/) - Get the ancestors of each element in the current set of matched elements, up to but not including the element matched by the selector, DOM node, or jQuery object.
+ - [`.position()`](http://api.jquery.com/position/) - Get the current coordinates of the first element in the set of matched elements, relative to the offset parent.
+ - [`.prev()`](http://api.jquery.com/prev/) - Get the immediately preceding sibling of each element in the set of matched elements, optionally filtered by a selector.
+ - [`.prevAll()`](http://api.jquery.com/prevAll/) - Get all preceding siblings of each element in the set of matched elements, optionally filtered by a selector.
+ - [`.prevUntil()`](http://api.jquery.com/prevUntil/) - Get all preceding siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object.
+ - [`.pushStack()`](http://api.jquery.com/pushStack/) - Add a collection of DOM elements onto the jQuery stack.
+ - [`.queue()`](http://api.jquery.com/queue/) - Show or manipulate the queue of functions to be executed on the matched elements.
+ - [`.resize()`](http://api.jquery.com/resize/) - Bind an event handler to the “resize” JavaScript event, or trigger that event on an element.
+ - [`.scroll()`](http://api.jquery.com/scroll/) - Bind an event handler to the “scroll” JavaScript event, or trigger that event on an element.
+ - [`.scrollLeft()`](http://api.jquery.com/scrollLeft/) - Get the current horizontal position of the scroll bar for the first element in the set of matched elements or set the horizontal position of the scroll bar for every matched element.
+ - [`.scrollTop()`](http://api.jquery.com/scrollTop/) - Get the current vertical position of the scroll bar for the first element in the set of matched elements or set the vertical position of the scroll bar for every matched element.
+ - [`.select()`](http://api.jquery.com/select/) - Bind an event handler to the “select” JavaScript event, or trigger that event on an element.
+ - [`.siblings()`](http://api.jquery.com/siblings/) - Get the siblings of each element in the set of matched elements, optionally filtered by a selector.
+ - [`.slice()`](http://api.jquery.com/slice/) - Reduce the set of matched elements to a subset specified by a range of indices.
+ - [`.trigger()`](http://api.jquery.com/trigger/) - Execute all handlers and behaviors attached to the matched elements for the given event type.
+ - [`.width()`](http://api.jquery.com/width/) - Get the current computed width for the first element in the set of matched elements or set the width of every matched element.
+
+
+## Highly Unlikely
+
+Many functions provide some very specific JavaScript programming tasks and do not represent typical user interactions with the page, that's why they are not implemented in seleniumQuery and probably will never be.
+
+<details><summary><code>Functions that won't be implemented</code></summary>
+
  - [`.addClass()`](http://api.jquery.com/addClass/) - Adds the specified class(es) to each of the set of matched elements.
  - [`.after()`](http://api.jquery.com/after/) - Insert content, specified by the parameter, after each element in the set of matched elements.
  - [`.ajaxComplete()`](http://api.jquery.com/ajaxComplete/) - Register a handler to be called when Ajax requests complete. This is an AjaxEvent.
@@ -95,7 +157,6 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.ajaxStart()`](http://api.jquery.com/ajaxStart/) - Register a handler to be called when the first Ajax request begins. This is an Ajax Event.
  - [`.ajaxStop()`](http://api.jquery.com/ajaxStop/) - Register a handler to be called when all Ajax requests have completed. This is an Ajax Event.
  - [`.ajaxSuccess()`](http://api.jquery.com/ajaxSuccess/) - Attach a function to be executed whenever an Ajax request completes successfully. This is an Ajax Event.
- - [`.andSelf()`](http://api.jquery.com/andSelf/) - Add the previous set of elements on the stack to the current set.
  - [`.animate()`](http://api.jquery.com/animate/) - Perform a custom animation of a set of CSS properties.
  - [`.append()`](http://api.jquery.com/append/) - Insert content, specified by the parameter, to the end of each element in the set of matched elements.
  - [`.appendTo()`](http://api.jquery.com/appendTo/) - Insert every element in the set of matched elements to the end of the target.
@@ -105,12 +166,6 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.change()`](http://api.jquery.com/change/) - Bind an event handler to the “change” JavaScript event, or trigger that event on an element.
  - [`.clearQueue()`](http://api.jquery.com/clearQueue/) - Remove from the queue all items that have not yet been run.
  - [`.clone()`](http://api.jquery.com/clone/) - Create a deep copy of the set of matched elements.
- - [`.closest()`](http://api.jquery.com/closest/) - For each element in the set, get the first element that matches the selector by testing the element itself and traversing up through its ancestors in the DOM tree.
- - [`.contents()`](http://api.jquery.com/contents/) - Get the children of each element in the set of matched elements, including text and comment nodes.
- - [`.context`](http://api.jquery.com/context/) - The DOM node context originally passed to jQuery(); if none was passed then context will likely be the document.
- - [`.css()`](http://api.jquery.com/css/) - Get the value of a style property for the first element in the set of matched elements or set one or more CSS properties for every matched element.
- - [`.data()`](http://api.jquery.com/data/) - Store arbitrary data associated with the matched elements or return the value at the named data store for the first element in the set of matched elements.
- - [`.dblclick()`](http://api.jquery.com/dblclick/) - Bind an event handler to the “dblclick” JavaScript event, or trigger that event on an element.
  - [`.delay()`](http://api.jquery.com/delay/) - Set a timer to delay execution of subsequent items in the queue.
  - [`.delegate()`](http://api.jquery.com/delegate/) - Attach a handler to one or more events for all elements that match the selector, now or in the future, based on a specific set of root elements.
  - [`.dequeue()`](http://api.jquery.com/dequeue/) - Execute the next function on the queue for the matched elements.
@@ -122,20 +177,17 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.fadeOut()`](http://api.jquery.com/fadeOut/) - Hide the matched elements by fading them to transparent.
  - [`.fadeTo()`](http://api.jquery.com/fadeTo/) - Adjust the opacity of the matched elements.
  - [`.fadeToggle()`](http://api.jquery.com/fadeToggle/) - Display or hide the matched elements by animating their opacity.
- - [`.filter()`](http://api.jquery.com/filter/) - Reduce the set of matched elements to those that match the selector or pass the function’s test.
  - [`.finish()`](http://api.jquery.com/finish/) - Stop the currently-running animation, remove all queued animations, and complete all animations for the matched elements.
- - [`.focusin()`](http://api.jquery.com/focusin/) - Bind an event handler to the “focusin” event.
- - [`.focusout()`](http://api.jquery.com/focusout/) - Bind an event handler to the “focusout” JavaScript event.
- - [`.has()`](http://api.jquery.com/has/) - Reduce the set of matched elements to those that have a descendant that matches the selector or DOM element.
- - [`.height()`](http://api.jquery.com/height/) - Get the current computed height for the first element in the set of matched elements or set the height of every matched element.
  - [`.hide()`](http://api.jquery.com/hide/) - Hide the matched elements.
- - [`.hover()`](http://api.jquery.com/hover/) - Bind one or two handlers to the matched elements, to be executed when the mouse pointer enters and leaves the elements.
- - [`.index()`](http://api.jquery.com/index/) - Search for a given element from among the matched elements.
- - [`.innerHeight()`](http://api.jquery.com/innerHeight/) - Get the current computed height for the first element in the set of matched elements, including padding but not border.
- - [`.innerWidth()`](http://api.jquery.com/innerWidth/) - Get the current computed inner width (including padding but not border) for the first element in the set of matched elements or set the inner width of every matched element.
  - [`.insertAfter()`](http://api.jquery.com/insertAfter/) - Insert every element in the set of matched elements after the target.
  - [`.insertBefore()`](http://api.jquery.com/insertBefore/) - Insert every element in the set of matched elements before the target.
- - [`jQuery.contains()`](http://api.jquery.com/jQuery.contains/) - Check to see if a DOM element is a descendant of another DOM element.
+ - [`.jquery`](http://api.jquery.com/jquery-2/) - A string containing the jQuery version number.
+ - [`jQuery.ajax()`](http://api.jquery.com/jQuery.ajax/) - Perform an asynchronous HTTP (Ajax) request.
+ - [`jQuery.ajaxPrefilter()`](http://api.jquery.com/jQuery.ajaxPrefilter/) - Handle custom Ajax options or modify existing options before each request is sent and before they are processed by $.ajax().
+ - [`jQuery.ajaxSetup()`](http://api.jquery.com/jQuery.ajaxSetup/) - Set default values for future Ajax requests. Its use is not recommended.
+ - [`jQuery.ajaxTransport()`](http://api.jquery.com/jQuery.ajaxTransport/) - Creates an object that handles the actual transmission of Ajax data.
+ - [`jQuery.boxModel`](http://api.jquery.com/jQuery.boxModel/) - States if the current page, in the user’s browser, is being rendered using the W3C CSS Box Model. This property was removed in jQuery 1.8. Please try to use feature detection instead.
+ - [`jQuery.browser`](http://api.jquery.com/jQuery.browser/) - Contains flags for the useragent, read from navigator.userAgent. This property was removed in jQuery 1.9 and is available only through the jQuery.migrate plugin. Please try to use feature detection instead.
  - [`jQuery.cssHooks`](http://api.jquery.com/jQuery.cssHooks/) - Hook directly into jQuery to override how particular CSS properties are retrieved or set, normalize CSS property naming, or create custom properties.
  - [`jQuery.data()`](http://api.jquery.com/jQuery.data/) - Store arbitrary data associated with the specified element and/or return the value that was set.
  - [`jQuery.dequeue()`](http://api.jquery.com/jQuery.dequeue/) - Execute the next function on the queue for the matched element.
@@ -148,7 +200,6 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`jQuery.get()`](http://api.jquery.com/jQuery.get/) - Load data from the server using a HTTP GET request.
  - [`jQuery.getJSON()`](http://api.jquery.com/jQuery.getJSON/) - Load JSON-encoded data from the server using a GET HTTP request.
  - [`jQuery.getScript()`](http://api.jquery.com/jQuery.getScript/) - Load a JavaScript file from the server using a GET HTTP request, then execute it.
- - [`jQuery.globalEval()`](http://api.jquery.com/jQuery.globalEval/) - Execute some JavaScript code globally.
  - [`jQuery.grep()`](http://api.jquery.com/jQuery.grep/) - Finds the elements of an array which satisfy a filter function. The original array is not affected.
  - [`jQuery.hasData()`](http://api.jquery.com/jQuery.hasData/) - Determine whether an element has any jQuery data associated with it.
  - [`jQuery.holdReady()`](http://api.jquery.com/jQuery.holdReady/) - Holds or releases the execution of jQuery’s ready event.
@@ -180,42 +231,15 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`jQuery.type()`](http://api.jquery.com/jQuery.type/) - Determine the internal JavaScript [[Class]] of an object.
  - [`jQuery.unique()`](http://api.jquery.com/jQuery.unique/) - Sorts an array of DOM elements, in place, with the duplicates removed. Note that this only works on arrays of DOM elements, not strings or numbers.
  - [`jQuery.when()`](http://api.jquery.com/jQuery.when/) - Provides a way to execute callback functions based on one or more objects, usually Deferred objects that represent asynchronous events.
- - [`.keydown()`](http://api.jquery.com/keydown/) - Bind an event handler to the “keydown” JavaScript event, or trigger that event on an element.
- - [`.keypress()`](http://api.jquery.com/keypress/) - Bind an event handler to the “keypress” JavaScript event, or trigger that event on an element.
- - [`.keyup()`](http://api.jquery.com/keyup/) - Bind an event handler to the “keyup” JavaScript event, or trigger that event on an element.
- - [`.length`](http://api.jquery.com/length/) - The number of elements in the jQuery object.
  - [`.live()`](http://api.jquery.com/live/) - Attach an event handler for all elements which match the current selector, now and in the future.
  - [`.load()`](http://api.jquery.com/load/) - Load data from the server and place the returned HTML into the matched element.
  - [`.load()`](http://api.jquery.com/load-event/) - Bind an event handler to the “load” JavaScript event.
- - [`.map()`](http://api.jquery.com/map/) - Pass each element in the current matched set through a function, producing a new jQuery object containing the return values.
- - [`.mousedown()`](http://api.jquery.com/mousedown/) - Bind an event handler to the “mousedown” JavaScript event, or trigger that event on an element.
- - [`.mouseenter()`](http://api.jquery.com/mouseenter/) - Bind an event handler to be fired when the mouse enters an element, or trigger that handler on an element.
- - [`.mouseleave()`](http://api.jquery.com/mouseleave/) - Bind an event handler to be fired when the mouse leaves an element, or trigger that handler on an element.
- - [`.mousemove()`](http://api.jquery.com/mousemove/) - Bind an event handler to the “mousemove” JavaScript event, or trigger that event on an element.
- - [`.mouseout()`](http://api.jquery.com/mouseout/) - Bind an event handler to the “mouseout” JavaScript event, or trigger that event on an element.
- - [`.mouseover()`](http://api.jquery.com/mouseover/) - Bind an event handler to the “mouseover” JavaScript event, or trigger that event on an element.
- - [`.mouseup()`](http://api.jquery.com/mouseup/) - Bind an event handler to the “mouseup” JavaScript event, or trigger that event on an element.
- - [`.next()`](http://api.jquery.com/next/) - Get the immediately following sibling of each element in the set of matched elements. If a selector is provided, it retrieves the next sibling only if it matches that selector.
- - [`.nextAll()`](http://api.jquery.com/nextAll/) - Get all following siblings of each element in the set of matched elements, optionally filtered by a selector.
- - [`.nextUntil()`](http://api.jquery.com/nextUntil/) - Get all following siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object passed.
  - [`.off()`](http://api.jquery.com/off/) - Remove an event handler.
- - [`.offset()`](http://api.jquery.com/offset/) - Get the current coordinates of the first element, or set the coordinates of every element, in the set of matched elements, relative to the document.
- - [`.offsetParent()`](http://api.jquery.com/offsetParent/) - Get the closest ancestor element that is positioned.
  - [`.on()`](http://api.jquery.com/on/) - Attach an event handler function for one or more events to the selected elements.
  - [`.one()`](http://api.jquery.com/one/) - Attach a handler to an event for the elements. The handler is executed at most once per element per event type.
- - [`.outerHeight()`](http://api.jquery.com/outerHeight/) - Get the current computed height for the first element in the set of matched elements, including padding, border, and optionally margin. Returns a number (without “px”) representation of the value or null if called on an empty set of elements.
- - [`.outerWidth()`](http://api.jquery.com/outerWidth/) - Get the current computed width for the first element in the set of matched elements, including padding and border.
- - [`.parents()`](http://api.jquery.com/parents/) - Get the ancestors of each element in the current set of matched elements, optionally filtered by a selector.
- - [`.parentsUntil()`](http://api.jquery.com/parentsUntil/) - Get the ancestors of each element in the current set of matched elements, up to but not including the element matched by the selector, DOM node, or jQuery object.
- - [`.position()`](http://api.jquery.com/position/) - Get the current coordinates of the first element in the set of matched elements, relative to the offset parent.
  - [`.prepend()`](http://api.jquery.com/prepend/) - Insert content, specified by the parameter, to the beginning of each element in the set of matched elements.
  - [`.prependTo()`](http://api.jquery.com/prependTo/) - Insert every element in the set of matched elements to the beginning of the target.
- - [`.prev()`](http://api.jquery.com/prev/) - Get the immediately preceding sibling of each element in the set of matched elements, optionally filtered by a selector.
- - [`.prevAll()`](http://api.jquery.com/prevAll/) - Get all preceding siblings of each element in the set of matched elements, optionally filtered by a selector.
- - [`.prevUntil()`](http://api.jquery.com/prevUntil/) - Get all preceding siblings of each element up to but not including the element matched by the selector, DOM node, or jQuery object.
  - [`.promise()`](http://api.jquery.com/promise/) - Return a Promise object to observe when all actions of a certain type bound to the collection, queued or not, have finished.
- - [`.pushStack()`](http://api.jquery.com/pushStack/) - Add a collection of DOM elements onto the jQuery stack.
- - [`.queue()`](http://api.jquery.com/queue/) - Show or manipulate the queue of functions to be executed on the matched elements.
  - [`.ready()`](http://api.jquery.com/ready/) - Specify a function to execute when the DOM is fully loaded.
  - [`.remove()`](http://api.jquery.com/remove/) - Remove the set of matched elements from the DOM.
  - [`.removeClass()`](http://api.jquery.com/removeClass/) - Remove a single class, multiple classes, or all classes from each element in the set of matched elements.
@@ -223,37 +247,14 @@ Functions listed here are yet to be evaluated if they will be added to seleniumQ
  - [`.removeProp()`](http://api.jquery.com/removeProp/) - Remove a property for the set of matched elements.
  - [`.replaceAll()`](http://api.jquery.com/replaceAll/) - Replace each target element with the set of matched elements.
  - [`.replaceWith()`](http://api.jquery.com/replaceWith/) - Replace each element in the set of matched elements with the provided new content and return the set of elements that was removed.
- - [`.resize()`](http://api.jquery.com/resize/) - Bind an event handler to the “resize” JavaScript event, or trigger that event on an element.
- - [`.scroll()`](http://api.jquery.com/scroll/) - Bind an event handler to the “scroll” JavaScript event, or trigger that event on an element.
- - [`.scrollLeft()`](http://api.jquery.com/scrollLeft/) - Get the current horizontal position of the scroll bar for the first element in the set of matched elements or set the horizontal position of the scroll bar for every matched element.
- - [`.scrollTop()`](http://api.jquery.com/scrollTop/) - Get the current vertical position of the scroll bar for the first element in the set of matched elements or set the vertical position of the scroll bar for every matched element.
- - [`.select()`](http://api.jquery.com/select/) - Bind an event handler to the “select” JavaScript event, or trigger that event on an element.
- - [`.selector`](http://api.jquery.com/selector/) - A selector representing selector passed to jQuery(), if any, when creating the original set.
  - [`.serialize()`](http://api.jquery.com/serialize/) - Encode a set of form elements as a string for submission.
  - [`.serializeArray()`](http://api.jquery.com/serializeArray/) - Encode a set of form elements as an array of names and values.
  - [`.show()`](http://api.jquery.com/show/) - Display the matched elements.
- - [`.siblings()`](http://api.jquery.com/siblings/) - Get the siblings of each element in the set of matched elements, optionally filtered by a selector.
- - [`.slice()`](http://api.jquery.com/slice/) - Reduce the set of matched elements to a subset specified by a range of indices.
- - [`.trigger()`](http://api.jquery.com/trigger/) - Execute all handlers and behaviors attached to the matched elements for the given event type.
- - [`.toggleClass()`](http://api.jquery.com/toggleClass/) - Add or remove one or more classes from each element in the set of matched elements, depending on either the class’s presence or the value of the switch argument.
- - [`.width()`](http://api.jquery.com/width/) - Get the current computed width for the first element in the set of matched elements or set the width of every matched element.
-
-
-## Highly Unlikely
-
-These functions provide some very specific JavaScript programming tasks and do not represent typical user interactions with the page.
-
- - [`.jquery`](http://api.jquery.com/jquery-2/) - A string containing the jQuery version number.
- - [`jQuery.ajax()`](http://api.jquery.com/jQuery.ajax/) - Perform an asynchronous HTTP (Ajax) request.
- - [`jQuery.ajaxPrefilter()`](http://api.jquery.com/jQuery.ajaxPrefilter/) - Handle custom Ajax options or modify existing options before each request is sent and before they are processed by $.ajax().
- - [`jQuery.ajaxSetup()`](http://api.jquery.com/jQuery.ajaxSetup/) - Set default values for future Ajax requests. Its use is not recommended.
- - [`jQuery.ajaxTransport()`](http://api.jquery.com/jQuery.ajaxTransport/) - Creates an object that handles the actual transmission of Ajax data.
- - [`jQuery.boxModel`](http://api.jquery.com/jQuery.boxModel/) - States if the current page, in the user’s browser, is being rendered using the W3C CSS Box Model. This property was removed in jQuery 1.8. Please try to use feature detection instead.
- - [`jQuery.browser`](http://api.jquery.com/jQuery.browser/) - Contains flags for the useragent, read from navigator.userAgent. This property was removed in jQuery 1.9 and is available only through the jQuery.migrate plugin. Please try to use feature detection instead.
  - [`.slideDown()`](http://api.jquery.com/slideDown/) - Display the matched elements with a sliding motion.
  - [`.slideToggle()`](http://api.jquery.com/slideToggle/) - Display or hide the matched elements with a sliding motion.
  - [`.slideUp()`](http://api.jquery.com/slideUp/) - Hide the matched elements with a sliding motion.
  - [`.stop()`](http://api.jquery.com/stop/) - Stop the currently-running animation on the matched elements.
+ - [`.toggleClass()`](http://api.jquery.com/toggleClass/) - Add or remove one or more classes from each element in the set of matched elements, depending on either the class’s presence or the value of the switch argument.
  - [`.toggle()`](http://api.jquery.com/toggle/) - Display or hide the matched elements.
  - [`.toggle()`](http://api.jquery.com/toggle-event/) - Bind two or more handlers to the matched elements, to be executed on alternate clicks.
  - [`.triggerHandler()`](http://api.jquery.com/triggerHandler/) - Execute all handlers attached to an element for an event.
@@ -264,24 +265,8 @@ These functions provide some very specific JavaScript programming tasks and do n
  - [`.wrap()`](http://api.jquery.com/wrap/) - Wrap an HTML structure around each element in the set of matched elements.
  - [`.wrapAll()`](http://api.jquery.com/wrapAll/) - Wrap an HTML structure around all elements in the set of matched elements.
  - [`.wrapInner()`](http://api.jquery.com/wrapInner/) - Wrap an HTML structure around the content of each element in the set of matched elements.
+- Callbacks Object: The [`Callbacks`](http://api.jquery.com/category/callbacks-object/) object consists in a utility object to manage callback lists. It is aimed to support JavaScript development, thus not relevant to seleniumQuery. --- [`jQuery.Callbacks()`](http://api.jquery.com/jQuery.Callbacks/), [`callbacks.add()`](http://api.jquery.com/callbacks.add/), [`callbacks.disable()`](http://api.jquery.com/callbacks.disable/), [`callbacks.disabled()`](http://api.jquery.com/callbacks.disabled/), [`callbacks.empty()`](http://api.jquery.com/callbacks.empty/), [`callbacks.fire()`](http://api.jquery.com/callbacks.fire/), [`callbacks.fired()`](http://api.jquery.com/callbacks.fired/), [`callbacks.fireWith()`](http://api.jquery.com/callbacks.fireWith/), [`callbacks.has()`](http://api.jquery.com/callbacks.has/), [`callbacks.lock()`](http://api.jquery.com/callbacks.lock/), [`callbacks.locked()`](http://api.jquery.com/callbacks.locked/), [`callbacks.remove()`](http://api.jquery.com/callbacks.remove/).
+- Event Object: In seleniumQuery we inspect events effects from the user perspective i.e. from their visible effects on the page. We do not handle events directly, thus making the `event` object not relevant. --- [`event.currentTarget`](http://api.jquery.com/event.currentTarget/), [`event.data`](http://api.jquery.com/event.data/), [`event.delegateTarget`](http://api.jquery.com/event.delegateTarget/), [`event.isDefaultPrevented()`](http://api.jquery.com/event.isDefaultPrevented/), [`event.isImmediatePropagationStopped()`](http://api.jquery.com/event.isImmediatePropagationStopped/), [`event.isPropagationStopped()`](http://api.jquery.com/event.isPropagationStopped/), [`event.metaKey`](http://api.jquery.com/event.metaKey/), [`event.namespace`](http://api.jquery.com/event.namespace/), [`event.pageX`](http://api.jquery.com/event.pageX/), [`event.pageY`](http://api.jquery.com/event.pageY/), [`event.preventDefault()`](http://api.jquery.com/event.preventDefault/), [`event.relatedTarget`](http://api.jquery.com/event.relatedTarget/), [`event.result`](http://api.jquery.com/event.result/), [`event.stopImmediatePropagation()`](http://api.jquery.com/event.stopImmediatePropagation/), [`event.stopPropagation()`](http://api.jquery.com/event.stopPropagation/), [`event.target`](http://api.jquery.com/event.target/), [`event.timeStamp`](http://api.jquery.com/event.timeStamp/), [`event.type`](http://api.jquery.com/event.type/), [`event.which`](http://api.jquery.com/event.which/).
+- Deferred Object: The [`Deferred` object](http://api.jquery.com/category/deferred-object/), is a utility object intended to support JavaScript development, not applicable to seleniumQuery. --- [`jQuery.Deferred()`](http://api.jquery.com/jQuery.Deferred/), [`deferred.always()`](http://api.jquery.com/deferred.always/), [`deferred.done()`](http://api.jquery.com/deferred.done/), [`deferred.fail()`](http://api.jquery.com/deferred.fail/), [`deferred.isRejected()`](http://api.jquery.com/deferred.isRejected/), [`deferred.isResolved()`](http://api.jquery.com/deferred.isResolved/), [`deferred.notify()`](http://api.jquery.com/deferred.notify/), [`deferred.notifyWith()`](http://api.jquery.com/deferred.notifyWith/), [`deferred.pipe()`](http://api.jquery.com/deferred.pipe/), [`deferred.progress()`](http://api.jquery.com/deferred.progress/), [`deferred.promise()`](http://api.jquery.com/deferred.promise/), [`deferred.reject()`](http://api.jquery.com/deferred.reject/), [`deferred.rejectWith()`](http://api.jquery.com/deferred.rejectWith/), [`deferred.resolve()`](http://api.jquery.com/deferred.resolve/), [`deferred.resolveWith()`](http://api.jquery.com/deferred.resolveWith/), [`deferred.state()`](http://api.jquery.com/deferred.state/), [`deferred.then()`](http://api.jquery.com/deferred.then/).
 
-## Not applicable
-
-The functions here will not be supported in seleniumQuery. You can find the reason for each one below.
-
-### Callbacks Object
-The [`Callbacks`](http://api.jquery.com/category/callbacks-object/) object consists in a utility object to manage callback lists. It is aimed to support JavaScript development, thus not relevant to seleniumQuery.
- 
-- [`jQuery.Callbacks()`](http://api.jquery.com/jQuery.Callbacks/), [`callbacks.add()`](http://api.jquery.com/callbacks.add/), [`callbacks.disable()`](http://api.jquery.com/callbacks.disable/), [`callbacks.disabled()`](http://api.jquery.com/callbacks.disabled/), [`callbacks.empty()`](http://api.jquery.com/callbacks.empty/), [`callbacks.fire()`](http://api.jquery.com/callbacks.fire/), [`callbacks.fired()`](http://api.jquery.com/callbacks.fired/), [`callbacks.fireWith()`](http://api.jquery.com/callbacks.fireWith/), [`callbacks.has()`](http://api.jquery.com/callbacks.has/), [`callbacks.lock()`](http://api.jquery.com/callbacks.lock/), [`callbacks.locked()`](http://api.jquery.com/callbacks.locked/), [`callbacks.remove()`](http://api.jquery.com/callbacks.remove/).
- 
-### Event Object
-
-In seleniumQuery we inspect events effects from the user perspective i.e. from their visible effects on the page. We do not handle events directly, thus making the `event` object not relevant.
-
-- [`event.currentTarget`](http://api.jquery.com/event.currentTarget/), [`event.data`](http://api.jquery.com/event.data/), [`event.delegateTarget`](http://api.jquery.com/event.delegateTarget/), [`event.isDefaultPrevented()`](http://api.jquery.com/event.isDefaultPrevented/), [`event.isImmediatePropagationStopped()`](http://api.jquery.com/event.isImmediatePropagationStopped/), [`event.isPropagationStopped()`](http://api.jquery.com/event.isPropagationStopped/), [`event.metaKey`](http://api.jquery.com/event.metaKey/), [`event.namespace`](http://api.jquery.com/event.namespace/), [`event.pageX`](http://api.jquery.com/event.pageX/), [`event.pageY`](http://api.jquery.com/event.pageY/), [`event.preventDefault()`](http://api.jquery.com/event.preventDefault/), [`event.relatedTarget`](http://api.jquery.com/event.relatedTarget/), [`event.result`](http://api.jquery.com/event.result/), [`event.stopImmediatePropagation()`](http://api.jquery.com/event.stopImmediatePropagation/), [`event.stopPropagation()`](http://api.jquery.com/event.stopPropagation/), [`event.target`](http://api.jquery.com/event.target/), [`event.timeStamp`](http://api.jquery.com/event.timeStamp/), [`event.type`](http://api.jquery.com/event.type/), [`event.which`](http://api.jquery.com/event.which/).
-
-### Deferred Object
-
-The [`Deferred` object](http://api.jquery.com/category/deferred-object/), is a utility object intended to support JavaScript development, not applicable to seleniumQuery.
-
-- [`jQuery.Deferred()`](http://api.jquery.com/jQuery.Deferred/), [`deferred.always()`](http://api.jquery.com/deferred.always/), [`deferred.done()`](http://api.jquery.com/deferred.done/), [`deferred.fail()`](http://api.jquery.com/deferred.fail/), [`deferred.isRejected()`](http://api.jquery.com/deferred.isRejected/), [`deferred.isResolved()`](http://api.jquery.com/deferred.isResolved/), [`deferred.notify()`](http://api.jquery.com/deferred.notify/), [`deferred.notifyWith()`](http://api.jquery.com/deferred.notifyWith/), [`deferred.pipe()`](http://api.jquery.com/deferred.pipe/), [`deferred.progress()`](http://api.jquery.com/deferred.progress/), [`deferred.promise()`](http://api.jquery.com/deferred.promise/), [`deferred.reject()`](http://api.jquery.com/deferred.reject/), [`deferred.rejectWith()`](http://api.jquery.com/deferred.rejectWith/), [`deferred.resolve()`](http://api.jquery.com/deferred.resolve/), [`deferred.resolveWith()`](http://api.jquery.com/deferred.resolveWith/), [`deferred.state()`](http://api.jquery.com/deferred.state/), [`deferred.then()`](http://api.jquery.com/deferred.then/).
+</details>
