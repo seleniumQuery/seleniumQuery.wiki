@@ -17,6 +17,18 @@ $(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
 $(":button[value='Google Search']").waitUntil().isVisible().then().click();
 ```
 
+To get the latest version of seleniumQuery, add to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>io.github.seleniumquery</groupId>
+    <artifactId>seleniumquery</artifactId>
+    <version>0.18.0</version>
+</dependency>
+````
+
+<br><br>
+
 ### If you already have `chromedriver.exe` downloaded and want to use it
 
 If you have [manually downloaded](https://sites.google.com/a/chromium.org/chromedriver/downloads) `chromedriver.exe` (`chromedriver`, if linux) is at your PATH or classpath, do:
@@ -48,7 +60,7 @@ $(":button[value='Google Search']").waitUntil().isVisible().then().click();
 `chromedriver.exe`'s latest version can be downloaded from [ChromeDriver download page](http://chromedriver.storage.googleapis.com/index.html).
 
 
---- 
+<br><br><br><br>
 
 # Troubleshooting
 
@@ -119,7 +131,7 @@ Make sure you have the latest dependency on:
 
 And you are using the [**latest Chrome Driver executable (chromedriver.exe)**](https://sites.google.com/a/chromium.org/chromedriver/downloads).
 
-Or let seleniumQuery automatically download and configure the executable for you:
+Or let seleniumQuery *automatically download* and configure the executable for you:
 
 ```java
 $.driver()
@@ -133,3 +145,13 @@ $.url("http://www.google.com/?hl=en");
 $(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
 $(":button[value='Google Search']").waitUntil().isVisible().then().click();
 ```
+
+To get the latest version of seleniumQuery, add to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>io.github.seleniumquery</groupId>
+    <artifactId>seleniumquery</artifactId>
+    <version>0.18.0</version>
+</dependency>
+````
