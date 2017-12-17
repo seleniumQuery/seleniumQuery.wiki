@@ -10,36 +10,14 @@ Adding cross-driver/cross-browser support is among our highest priority goals an
 
 # API
 
-## Waiting/Ajax functions
-
-In order to handle interactions with Ajax-enabled pages, you can use the `.waitUntil()` function:
-
-- The `.waitUntil()` functions will *requery* the DOM for the elements until the given condition is met, returning a **new** seleniumQuery object when that happens.
-
-```java
-// .waitUntil() will requery the DOM every time until the matched set fulfills the requirements
-
-// .is() functions
-$(".aDivDiv").waitUntil().is(":present");
-$(".myInput").waitUntil().is(":enabled");
-$(".aDivDiv").waitUntil().is(":visible");
-$(".myInput").waitUntil().is(":visible:enabled");
-// functions such as .val(), .text() and others are also available
-$(".myInput").waitUntil().val().isEqualTo("expectedValue");
-$(".aDivDiv").waitUntil().text().contains("expectedText");
-// and more...
-$(".myInput").waitUntil().val().matches(".*\d{10}\*");
-$(".myInput").waitUntil().size().isGreaterThan(7);
-$(".aDivDiv").waitUntil().html().contains("<div>expected</div>");
-```
-
-<br>
-
 # Global functions
 
 - `$.url();` - returns the currently opened URL
 - `$.url("http://www.example.com");` - orders the driver/browser to open `http://www.example.com`
 - `$.url(new File("somewhere/index.html"));` - orders the driver/browser to open `file://.../somewhere/index.html`
+- `$.quit();`
+- `$.title();`
+- `$.eval("javascript code")`
 
 # jQuery API and seleniumQuery Support
 
