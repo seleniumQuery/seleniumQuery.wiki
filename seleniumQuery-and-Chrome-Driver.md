@@ -1,17 +1,48 @@
-If you are having problems setting up ChromeDriver, make sure you check [ChromeDriver's official Selenium wiki](https://code.google.com/p/selenium/wiki/ChromeDriver).
+If you are having problems setting up ChromeDriver, make sure you check [ChromeDriver's official page](https://sites.google.com/a/chromium.org/chromedriver/).
 
-To use Chrome as driver in seleniumQuery:
+To use Chrome as driver in seleniumQuery, see below.
+
+# Simplest alternative, let seleniumQuery DOWNLOAD and CONFIGURE the driver for you
+
+```java
+$.driver()
+    .useChrome() // sets Chrome as the driver
+    .headless() // configures chrome to be headless
+    .autoDriverDownload() // automatically downloads and configures chromedriver.exe
+    .autoQuitDriver(); // automatically quits the driver when the JVM shuts down
+
+// now use normally
+$.url("http://www.google.com/?hl=en");
+$(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
+$(":button[value='Google Search']").waitUntil().isVisible().then().click();
+```
+
+### If you already have `chromedriver.exe` downloaded and want to use it
+
+If you have [manually downloaded](https://sites.google.com/a/chromium.org/chromedriver/downloads) `chromedriver.exe` (`chromedriver`, if linux) is at your PATH or classpath, do:
 
 ```java
 // will look for chromedriver.exe at the classpath; at 
 // the "webdriver.chrome.driver" system property or at the system PATH
 $.driver().useChrome();
+
+// now use normally
+$.url("http://www.google.com/?hl=en");
+$(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
+$(":button[value='Google Search']").waitUntil().isVisible().then().click();
 ```
-or
+
+If `chromedriver.exe` is not at your PATH or classpath, use:
+
 ```java
 // will look for the executable server in the given path. Path can be relative.
 String chromeDriverPath = "C:\\myFiles\\chromedriver_evenRenamed.exe";
 $.driver().useChrome().withPathToChromeDriverExe(chromeDriverPath);
+
+// now use normally
+$.url("http://www.google.com/?hl=en");
+$(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
+$(":button[value='Google Search']").waitUntil().isVisible().then().click();
 ```
 
 `chromedriver.exe`'s latest version can be downloaded from [ChromeDriver download page](http://chromedriver.storage.googleapis.com/index.html).
@@ -19,7 +50,7 @@ $.driver().useChrome().withPathToChromeDriverExe(chromeDriverPath);
 
 --- 
 
-#Troubleshooting
+# Troubleshooting
 
 
 If you get `UnreachableBrowserException` caused by `org.openqa.selenium.WebDriverException: java.net.SocketException: Connection reset` or similar:
@@ -86,4 +117,19 @@ Make sure you have the latest dependency on:
 - [selenium-java](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.seleniumhq.selenium%22%20AND%20a%3A%22selenium-java%22)
 - [selenium-chrome-driver](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.seleniumhq.selenium%22%20AND%20a%3A%22selenium-chrome-driver%22)
 
-And you are using the [**latest Chrome Driver executable (chromedriver.exe)**](http://chromedriver.storage.googleapis.com/index.html).
+And you are using the [**latest Chrome Driver executable (chromedriver.exe)**](https://sites.google.com/a/chromium.org/chromedriver/downloads).
+
+Or let seleniumQuery automatically download and configure the executable for you:
+
+```java
+$.driver()
+    .useChrome() // sets Chrome as the driver
+    .headless() // configures chrome to be headless
+    .autoDriverDownload() // automatically downloads and configures chromedriver.exe
+    .autoQuitDriver(); // automatically quits the driver when the JVM shuts down
+
+// now use normally
+$.url("http://www.google.com/?hl=en");
+$(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
+$(":button[value='Google Search']").waitUntil().isVisible().then().click();
+```
