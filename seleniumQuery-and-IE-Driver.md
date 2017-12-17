@@ -8,6 +8,37 @@ Firstly, make sure you check the [InternetExplorerDriver page on selenium wiki](
 
 # Using Internet Explorer as WebDriver in seleniumQuery
 
+---
+
+# Simplest alternative: let seleniumQuery *download* and *configure* the driver for you
+
+```java
+$.driver()
+    .useInternetExplorer() // sets Internet Explorer as the driver
+    .autoDriverDownload() // automatically downloads and configures IEDriverServer.exe
+    .autoQuitDriver(); // automatically quits the driver when the JVM shuts down
+
+// now use normally
+$.url("http://www.google.com/?hl=en");
+$(":text[name='q']").val("seleniumQuery"); // the keys are actually typed!
+$(":button[value='Google Search']").waitUntil().isVisible().then().click();
+```
+
+To get the latest version of seleniumQuery, add to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>io.github.seleniumquery</groupId>
+    <artifactId>seleniumquery</artifactId>
+    <version>0.18.0</version>
+</dependency>
+````
+
+<br><br>
+
+
+### If you already have `IEDriverServer.exe` downloaded and want to use it
+
 **Download the latest** `IEDriverServer.exe` release at http://selenium-release.storage.googleapis.com/index.html and place it:
 
   - (1) on the classpath of your project; or
@@ -36,6 +67,9 @@ $.url("http://www.google.com");
 ...
 ```
 
+
+<br><br>
+
 # Full program example
 
 ```java
@@ -43,8 +77,11 @@ import static io.github.seleniumquery.SeleniumQuery.$; // this will allow the sh
 
 public class SeleniumQueryExample {
   public static void main(String[] args) {
-    // sets InternetExplorer as the driver (this is optional, if omitted, will default to HtmlUnit)
-    $.driver().useInternetExplorer(); // will search for IEDriverServer.exe in PATH and classpath
+    // sets InternetExplorer as the driver
+    $.driver()
+      .useInternetExplorer() // sets Internet Explorer as the driver
+      .autoDriverDownload() // automatically downloads and configures IEDriverServer.exe
+      .autoQuitDriver(); // automatically quits the driver when the JVM shuts down
 
     $.url("http://www.google.com/?hl=en");
 
@@ -57,13 +94,11 @@ public class SeleniumQueryExample {
     // handy for dealing with user-waiting actions (specially in Ajax enabled pages):
     String resultsText = $("#resultStats").waitUntil().is(":visible").then().text();
     System.out.println(resultsText);
-
-    $.quit(); // quits the currently used driver (IE)
   }
 }
 ```
 
-<br>
+<br><br><br><br>
 
 
 # Throubleshooting `InternetExplorerDriver`
