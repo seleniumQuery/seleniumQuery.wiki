@@ -1,4 +1,4 @@
-#seleniumQuery supported selectors
+# seleniumQuery supported selectors
 
 seleniumQuery allows querying elements directly by:
 
@@ -18,7 +18,7 @@ way, most of extended selectors won't result in a performance hit, as happens wi
 
 Below the jQuery selectors and, when applicable, comments about their support under seleniumQuery.
 
-###Selectors
+### Selectors
 
 - [`All Selector (“*”)`](http://api.jquery.com/all-selector/) - Selects all elements.
 - [`Attribute Contains Prefix Selector [name|="value"]`](http://api.jquery.com/attribute-contains-prefix-selector/) - Selects elements that have the specified attribute with a value either equal to a given string or starting with that string followed by a hyphen (-).
@@ -110,15 +110,15 @@ Below the jQuery selectors and, when applicable, comments about their support un
 - [`:submit`](http://api.jquery.com/submit-selector/) - Selects all elements of type `submit`.
 - [`:text`](http://api.jquery.com/text-selector/) - Selects all elements of type `text`.
 
-###Extra - seleniumQuery only selectors
+### Extra - seleniumQuery only selectors
 
 - `:present` - Matches all elements that are **attached to the DOM**. This is a very important property in Selenium page handling, as detached elements cannot be interacted with - they'd throw the infamous `StaleElementReferenceException`.
 
-##Unsupported selectors
+## Unsupported selectors
 
 They are only unsupported in the `$(selector)` constructor function. **They are still available through the `.is()` function.** That is, `$("#x").is(":hidden")` works as expected!
 
-###jQuery Extension
+### jQuery Extension
 
 - ~~[`:animated Selector`](http://api.jquery.com/animated-selector/) - Select all elements that are in the progress of an animation at the time the selector is run.~~
 - [~~`:focus`~~](http://api.jquery.com/focus-selector/) - Selects element if it is currently focused.
@@ -127,6 +127,6 @@ They are only unsupported in the `$(selector)` constructor function. **They are 
 - [~~`:tabbable`~~](http://api.jqueryui.com/tabbable-selector/) - **From [jQuery UI](http://api.jqueryui.com/category/selectors/)**. Selects elements which the user can focus via tabbing.
 - [~~`:visible`~~](http://api.jquery.com/visible-selector/) - Selects all elements that are visible.
 
-###CSS3
+### CSS3
 
 - [~~`:only-of-type`~~](https://developer.mozilla.org/en-US/docs/Web/CSS/:only-of-type) - Selects all elements that have no siblings of the given type.
