@@ -1,4 +1,4 @@
-seleniumQuery aims to implement all relevant jQuery functions, as well as adding some of our own.
+seleniumQuery implements all relevant jQuery functions, as well as adds some of our own.
 
 Our main goals is emulating user actions and "sensing" the pages, currently our intention is to implement functions that read the state of the page and allow intuitive form manipulation.
 
