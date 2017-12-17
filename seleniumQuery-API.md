@@ -21,6 +21,8 @@ Adding cross-driver/cross-browser support is among our highest priority goals an
 - `$.pause(<time>)`
 - `$.maximizeWindow()`
 
+Check the [javadocs for our `$.functions`](https://static.javadoc.io/io.github.seleniumquery/seleniumquery/0.18.0/index.html?io/github/seleniumquery/browser/BrowserFunctions.html).
+
 # jQuery API and seleniumQuery Support
 
 Below the current jQuery API and, when applicable, comments about their support (if any) under seleniumQuery.
