@@ -18,6 +18,8 @@ Adding cross-driver/cross-browser support is among our highest priority goals an
 - `$.quit();`
 - `$.title();`
 - `$.eval("javascript code")`
+- `$.pause(<time>)`
+- `$.maximizeWindow()`
 
 # jQuery API and seleniumQuery Support
 
