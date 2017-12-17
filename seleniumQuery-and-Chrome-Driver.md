@@ -2,7 +2,7 @@ If you are having problems setting up ChromeDriver, make sure you check [ChromeD
 
 To use Chrome as driver in seleniumQuery, see below.
 
-# Simplest alternative, let seleniumQuery DOWNLOAD and CONFIGURE the driver for you
+# Simplest alternative: let seleniumQuery *download* and *configure* the driver for you
 
 ```java
 $.driver()
